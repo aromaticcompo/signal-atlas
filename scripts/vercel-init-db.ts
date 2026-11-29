@@ -1,0 +1,34 @@
+// Runs during Vercel builds when DATABASE_URL is configured: applies any
+// pending SQL migrations and seeds the demo dataset once if the database is empty.
+import { demoAdapter } from "../src/lib/ingest/adapters/demo";
+import { runSource } from "../src/lib/ingest/runner";
+import { generateDueBriefings } from "../src/lib/server/briefings-core";
+import { migrate } from "./migrate";
+import { connect } from "./sql";
+
+async function main() {
+  if (!process.env.VERCEL || !process.env.DATABASE_URL) {
+    return;
+  }
+  console.log("Vercel build: verifying database migrations and seed data...");
+  await migrate();
+  const sql = connect();
+  try {
+    const [row] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM events WHERE dataset = 'demo'`;
+    if (row.n === 0) {
+      console.log("Vercel build: empty database detected; seeding initial demo world-activity events...");
+      const s = await runSource(sql, demoAdapter, { lookbackHours: 24 * 36 });
+      const b = await generateDueBriefings(sql, "demo");
+      console.log(`Vercel build: seeded ${s.eventsCreated} events (${s.inserted} docs) and ${b} briefings.`);
+    } else {
+      console.log(`Vercel build: database already has ${row.n} demo events; skipping seed.`);
+    }
+  } finally {
+    await sql.end();
+  }
+}
+
+main().catch((err) => {
+  console.error("Vercel DB init warning:", err);
+  // Don't block build if DB is temporarily unreachable; runtime logs will surface DB errors.
+});

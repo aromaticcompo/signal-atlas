@@ -41,15 +41,18 @@ export default function GlobeCanvas(props: {
   }, [autoRotate]);
 
   const handleReady = () => {
-    const g = ref.current!;
+    const g = ref.current;
+    if (!g) return;
     g.pointOfView({ lat: 25, lng: 30, altitude: 2.3 }, 0);
     onReady({
       zoom: (f) => {
-        const pov = g.pointOfView();
-        g.pointOfView({ altitude: Math.min(4, Math.max(0.25, pov.altitude * f)) }, 400);
+        const cur = ref.current;
+        if (!cur) return;
+        const pov = cur.pointOfView();
+        cur.pointOfView({ altitude: Math.min(4, Math.max(0.25, pov.altitude * f)) }, 400);
       },
-      reset: () => g.pointOfView({ lat: 25, lng: 30, altitude: 2.3 }, 600),
-      flyTo: (lat, lng, altitude = 0.9) => g.pointOfView({ lat, lng, altitude }, 800),
+      reset: () => ref.current?.pointOfView({ lat: 25, lng: 30, altitude: 2.3 }, 600),
+      flyTo: (lat, lng, altitude = 0.9) => ref.current?.pointOfView({ lat, lng, altitude }, 800),
     });
   };
 
