@@ -1,11 +1,16 @@
 import "server-only";
 import { db } from "@/lib/db/client";
 import {
+  EXCHANGE_META,
+  EXCHANGES,
   generateSyntheticQuote,
+  isExchangeOpen,
   isUsMarketOpen,
   SECTOR_META,
   SECTORS,
   TICKERS,
+  type Exchange,
+  type ExchangeOverview,
   type MarketsPayload,
   type Sector,
   type SectorEventSummary,
@@ -119,7 +124,7 @@ async function loadRecentWorldEvents(hours: number): Promise<RecentEventRow[]> {
   }
 }
 
-export async function getMarketsOverview(opts: { sector?: Sector; q?: string; window?: string } = {}): Promise<MarketsPayload> {
+export async function getMarketsOverview(opts: { sector?: Sector; exchange?: Exchange; q?: string; window?: string } = {}): Promise<MarketsPayload> {
   const now = new Date();
   const windowKey = opts.window && WINDOW_HOURS[opts.window] ? opts.window : "72h";
   const hours = WINDOW_HOURS[windowKey];
@@ -135,6 +140,25 @@ export async function getMarketsOverview(opts: { sector?: Sector; q?: string; wi
     if ((e.severity_level ?? 0) >= 3) highSeverityEvents++;
     for (const c of e.country_codes ?? []) activeCountries.add(c);
   }
+
+  const exchanges: ExchangeOverview[] = EXCHANGES.map((exchangeId) => {
+    const meta = EXCHANGE_META[exchangeId];
+    const eq = allQuotes.filter((q) => q.exchange === exchangeId);
+    const avgChangePct = eq.length ? Math.round((eq.reduce((s, x) => s + x.changePct, 0) / eq.length) * 100) / 100 : 0;
+    return {
+      exchange: exchangeId,
+      name: meta.name,
+      shortName: meta.shortName,
+      region: meta.region,
+      currency: meta.currency,
+      currencySymbol: meta.currencySymbol,
+      isOpen: isExchangeOpen(exchangeId, now),
+      avgChangePct,
+      gainers: eq.filter((x) => x.changePct > 0).length,
+      losers: eq.filter((x) => x.changePct < 0).length,
+      tickerCount: eq.length,
+    };
+  });
 
   const sectors: SectorOverview[] = SECTORS.map((sectorId) => {
     const meta = SECTOR_META[sectorId];
@@ -190,6 +214,7 @@ export async function getMarketsOverview(opts: { sector?: Sector; q?: string; wi
   const qLower = opts.q?.trim().toLowerCase() ?? "";
   const quotes = allQuotes.filter((item) => {
     if (opts.sector && item.sector !== opts.sector) return false;
+    if (opts.exchange && item.exchange !== opts.exchange) return false;
     if (qLower && !item.symbol.toLowerCase().includes(qLower) && !item.name.toLowerCase().includes(qLower)) return false;
     return true;
   });
@@ -200,6 +225,7 @@ export async function getMarketsOverview(opts: { sector?: Sector; q?: string; wi
     asOf: now.toISOString(),
     marketOpen: isUsMarketOpen(now),
     window: windowKey,
+    exchanges,
     sectors,
     quotes,
     worldActivity: {

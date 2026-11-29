@@ -6,10 +6,14 @@ import { fetchJson, useLive } from "@/components/live";
 import { Sparkline } from "@/components/Sparkline";
 import { EmptyState, ErrorState, Panel, SeverityBadge, Skeleton, Tag, Time, btn, btnPrimary } from "@/components/ui";
 import { countryName } from "@/lib/domain/geo";
-import { isSector, SECTOR_META, type MarketsPayload, type Sector, type StockQuote } from "@/lib/domain/markets";
+import { EXCHANGE_META, isExchange, isSector, SECTOR_META, type Exchange, type MarketsPayload, type Sector, type StockQuote } from "@/lib/domain/markets";
 import { CATEGORY_LABEL, type SeverityLevel } from "@/lib/domain/types";
 
 type SortKey = "changePct" | "price" | "marketCapB" | "symbol";
+
+function fmtPrice(val: number, symbol: string) {
+  return `${symbol}${val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
 
 function PriceChart({ quote }: { quote: StockQuote }) {
   const [hover, setHover] = useState<number | null>(null);
@@ -42,7 +46,7 @@ function PriceChart({ quote }: { quote: StockQuote }) {
           <g key={i}>
             <line x1={padL} x2={W - padR} y1={y(t)} y2={y(t)} stroke="#253041" strokeWidth={1} />
             <text x={padL - 6} y={y(t) + 3} textAnchor="end" fontSize={10} fill="#73839a" fontFamily="var(--font-mono)">
-              ${t.toFixed(t >= 100 ? 0 : 2)}
+              {quote.currencySymbol}{t >= 1000 ? `${(t / 1000).toFixed(1)}k` : t.toFixed(t >= 100 ? 0 : 2)}
             </text>
           </g>
         ))}
@@ -69,7 +73,7 @@ function PriceChart({ quote }: { quote: StockQuote }) {
       </svg>
       {hover !== null && (
         <div className="pointer-events-none absolute right-2 top-2 rounded border border-line bg-panel px-2 py-1 font-mono text-[11px] shadow">
-          {pts[hover].day}: <span className="text-fg">${pts[hover].close.toFixed(2)}</span>
+          {pts[hover].day}: <span className="text-fg">{fmtPrice(pts[hover].close, quote.currencySymbol)}</span>
         </div>
       )}
     </div>
@@ -84,7 +88,9 @@ function MarketsInner() {
   const { version } = useLive();
 
   const initialSector = sp.get("sector");
+  const initialExchange = sp.get("exchange");
   const [sector, setSector] = useState<Sector | "all">(isSector(initialSector) ? initialSector : "all");
+  const [exchange, setExchange] = useState<Exchange | "all">(isExchange(initialExchange) ? initialExchange : "all");
   const [windowKey, setWindowKey] = useState<"24h" | "72h" | "7d" | "30d">("72h");
   const [search, setSearch] = useState("");
   const [pinnedOnly, setPinnedOnly] = useState(false);
@@ -107,7 +113,9 @@ function MarketsInner() {
 
   useEffect(() => {
     const paramSector = sp.get("sector");
+    const paramExchange = sp.get("exchange");
     setSector(isSector(paramSector) ? paramSector : "all");
+    setExchange(isExchange(paramExchange) ? paramExchange : "all");
   }, [sp]);
 
   const load = useCallback(async () => {
@@ -135,6 +143,15 @@ function MarketsInner() {
     router.replace(qs ? `/markets?${qs}` : "/markets", { scroll: false });
   };
 
+  const selectExchange = (next: Exchange | "all") => {
+    setExchange(next);
+    const p = new URLSearchParams(sp.toString());
+    if (next === "all") p.delete("exchange");
+    else p.set("exchange", next);
+    const qs = p.toString();
+    router.replace(qs ? `/markets?${qs}` : "/markets", { scroll: false });
+  };
+
   const togglePin = (symbol: string) => {
     setPinned((prev) => {
       const next = prev.includes(symbol) ? prev.filter((s) => s !== symbol) : [...prev, symbol];
@@ -153,8 +170,9 @@ function MarketsInner() {
     const q = search.trim().toLowerCase();
     const list = data.quotes.filter((item) => {
       if (sector !== "all" && item.sector !== sector) return false;
+      if (exchange !== "all" && item.exchange !== exchange) return false;
       if (pinnedOnly && !pinned.includes(item.symbol)) return false;
-      if (q && !item.symbol.toLowerCase().includes(q) && !item.name.toLowerCase().includes(q)) return false;
+      if (q && !item.symbol.toLowerCase().includes(q) && !item.name.toLowerCase().includes(q) && !item.exchange.toLowerCase().includes(q)) return false;
       return true;
     });
     return [...list].sort((a, b) => {
@@ -162,7 +180,7 @@ function MarketsInner() {
       if (sortBy === "symbol") return a.symbol.localeCompare(b.symbol) * mul;
       return (a[sortBy] - b[sortBy]) * mul;
     });
-  }, [data, sector, pinnedOnly, pinned, search, sortBy, sortDesc]);
+  }, [data, sector, exchange, pinnedOnly, pinned, search, sortBy, sortDesc]);
 
   const selectedQuote = useMemo(() => {
     if (!data) return null;
@@ -195,7 +213,7 @@ function MarketsInner() {
               )}
             </div>
             <p className="mt-1 text-sm text-muted">
-              Track Defense, Medical, Tech, Education, Finance, and Hardware equities alongside SignalAtlas world activity.
+              Track Defense, Medical, Tech, Education, Finance, and Hardware equities across NASDAQ, NYSE, NSE, BSE, Europe, Shanghai, and Singapore alongside SignalAtlas world activity.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -227,14 +245,56 @@ function MarketsInner() {
               <p className="text-xs text-muted">{data.worldActivity.highSeverityEvents} High/Critical across {data.worldActivity.activeCountries} countries</p>
             </div>
             <div className="rounded-lg border border-line bg-panel px-4 py-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">Tracked sectors &amp; tickers</p>
-              <p className="mt-1 font-mono text-xl font-semibold text-fg">{data.sectors.length} sectors · {data.quotes.length} stocks</p>
-              <p className="text-xs text-muted">{pinned.length} pinned in your personal watchlist</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">Tracked markets &amp; tickers</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-fg">{data.exchanges.length} exchanges · {data.quotes.length} stocks</p>
+              <p className="text-xs text-muted">{data.sectors.length} sectors · {pinned.length} pinned</p>
             </div>
             <div className="rounded-lg border border-line bg-panel px-4 py-3">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-faint">Quotes updated</p>
               <p className="mt-1 font-mono text-sm font-medium text-fg"><Time iso={data.asOf} /></p>
               <p className="text-xs text-muted">Source: {data.provider}</p>
+            </div>
+          </div>
+        )}
+
+        {/* Global Exchanges Filter Bar */}
+        {data && (
+          <div className="rounded-lg border border-line bg-panel p-3" aria-label="Global stock exchanges">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <h2 className="text-[11px] font-semibold uppercase tracking-wider text-faint">Global exchanges</h2>
+              {exchange !== "all" && (
+                <button className="text-xs text-accent hover:underline" onClick={() => selectExchange("all")}>Show all exchanges</button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                aria-pressed={exchange === "all"}
+                onClick={() => selectExchange("all")}
+                className={`rounded-md border px-2.5 py-1.5 text-xs font-medium ${exchange === "all" ? "border-accent bg-accent/15 text-accent" : "border-line bg-bg/60 text-muted hover:text-fg"}`}
+              >
+                All ({data.quotes.length})
+              </button>
+              {data.exchanges.map((ex) => {
+                const active = exchange === ex.exchange;
+                const up = ex.avgChangePct >= 0;
+                return (
+                  <button
+                    key={ex.exchange}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => selectExchange(active ? "all" : ex.exchange)}
+                    title={`${ex.name} (${ex.currency}) · ${ex.isOpen ? "Market Open" : "Market Closed"} · ${ex.gainers} up, ${ex.losers} down`}
+                    className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs ${active ? "border-accent bg-accent/15 text-fg" : "border-line bg-bg/60 text-muted hover:border-line-strong hover:text-fg"}`}
+                  >
+                    <span className={`h-1.5 w-1.5 rounded-full ${ex.isOpen ? "bg-ok" : "bg-faint"}`} aria-label={ex.isOpen ? "Open" : "Closed"} />
+                    <span className="font-medium">{ex.shortName}</span>
+                    <span className={`font-mono tabular-nums ${up ? "text-ok" : "text-bad"}`}>
+                      {up ? "+" : ""}{ex.avgChangePct.toFixed(2)}%
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}
@@ -293,11 +353,11 @@ function MarketsInner() {
             {/* Main Grid: Stock Table + Selected Stock & Geopolitical Context */}
             <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
               <Panel
-                title={sector === "all" ? `All tracked equities (${filteredQuotes.length})` : `${SECTOR_META[sector].label} (${filteredQuotes.length})`}
+                title={`${sector === "all" ? "All sectors" : SECTOR_META[sector].label}${exchange === "all" ? "" : ` · ${EXCHANGE_META[exchange].shortName}`} (${filteredQuotes.length})`}
                 actions={
                   <div className="flex flex-wrap items-center gap-1.5">
-                    {sector !== "all" && (
-                      <button className={btn} onClick={() => selectSector("all")}>All sectors</button>
+                    {(sector !== "all" || exchange !== "all") && (
+                      <button className={btn} onClick={() => { selectSector("all"); selectExchange("all"); }}>Reset filters</button>
                     )}
                     <button
                       aria-pressed={pinnedOnly}
@@ -315,7 +375,7 @@ function MarketsInner() {
                     id="market-search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search symbol or company (e.g. NVDA, LMT, Eli Lilly)…"
+                    placeholder="Search symbol, company, or exchange (e.g. NVDA, HAL.NS, SAP.DE, DBS)…"
                     className="min-w-0 flex-1 rounded-md border border-line bg-bg px-2.5 py-1.5 text-sm placeholder:text-faint focus:border-accent focus:outline-none"
                   />
                   {search && (
@@ -373,7 +433,10 @@ function MarketsInner() {
                                 </button>
                               </td>
                               <td className="py-2 pr-3">
-                                <p className="font-mono font-semibold text-fg">{q.symbol}</p>
+                                <p className="font-mono font-semibold text-fg">
+                                  {q.symbol}{" "}
+                                  <span className="rounded border border-line px-1 py-px text-[10px] font-normal text-faint">{EXCHANGE_META[q.exchange].shortName}</span>
+                                </p>
                                 <p className="truncate text-[11px] text-muted max-w-[160px]">{q.name}</p>
                               </td>
                               <td className="py-2 pr-3">
@@ -382,7 +445,7 @@ function MarketsInner() {
                                   {sm.shortLabel}
                                 </span>
                               </td>
-                              <td className="py-2 pr-3 text-right font-mono tabular-nums text-fg">${q.price.toFixed(2)}</td>
+                              <td className="py-2 pr-3 text-right font-mono tabular-nums text-fg">{fmtPrice(q.price, q.currencySymbol)}</td>
                               <td className={`py-2 pr-3 text-right font-mono tabular-nums font-medium ${up ? "text-ok" : "text-bad"}`}>
                                 {up ? "+" : ""}{q.changePct.toFixed(2)}%
                               </td>
@@ -420,9 +483,9 @@ function MarketsInner() {
                     }
                   >
                     <p className="text-sm font-medium text-fg">{selectedQuote.name}</p>
-                    <p className="mt-0.5 text-xs text-muted">{SECTOR_META[selectedQuote.sector].label}</p>
+                    <p className="mt-0.5 text-xs text-muted">{EXCHANGE_META[selectedQuote.exchange].name} ({selectedQuote.currency}) · {SECTOR_META[selectedQuote.sector].label}</p>
                     <div className="mt-3 flex items-baseline gap-2">
-                      <span className="font-mono text-2xl font-semibold tabular-nums text-fg">${selectedQuote.price.toFixed(2)}</span>
+                      <span className="font-mono text-2xl font-semibold tabular-nums text-fg">{fmtPrice(selectedQuote.price, selectedQuote.currencySymbol)}</span>
                       <span className={`font-mono text-sm font-medium tabular-nums ${selectedQuote.change >= 0 ? "text-ok" : "text-bad"}`}>
                         {selectedQuote.change >= 0 ? "+" : ""}{selectedQuote.change.toFixed(2)} ({selectedQuote.changePct >= 0 ? "+" : ""}{selectedQuote.changePct.toFixed(2)}%)
                       </span>
@@ -433,7 +496,7 @@ function MarketsInner() {
                     <dl className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-3 text-xs">
                       <div>
                         <dt className="text-faint">Day range</dt>
-                        <dd className="font-mono text-fg">${selectedQuote.dayLow.toFixed(2)} – ${selectedQuote.dayHigh.toFixed(2)}</dd>
+                        <dd className="font-mono text-fg">{fmtPrice(selectedQuote.dayLow, selectedQuote.currencySymbol)} – {fmtPrice(selectedQuote.dayHigh, selectedQuote.currencySymbol)}</dd>
                       </div>
                       <div>
                         <dt className="text-faint">Volume</dt>

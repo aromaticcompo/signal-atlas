@@ -4,7 +4,7 @@ import { assessSeverity, assessVerification, classifyCategory, extractCasualties
 import { aggregateForMap } from "@/lib/domain/clusters";
 import { filtersFromSearch, filtersToSearch } from "@/lib/domain/filters";
 import { findCity, findCountries } from "@/lib/domain/geo";
-import { generateSyntheticQuote, isSector, SECTORS, TICKERS } from "@/lib/domain/markets";
+import { EXCHANGES, generateSyntheticQuote, isExchange, isSector, SECTORS, TICKERS } from "@/lib/domain/markets";
 import { canonicalizeUrl, contentHash, jaccard, sanitizeText, shingles, tokens } from "@/lib/domain/text";
 import type { EventSummary } from "@/lib/domain/types";
 import { quietHoursEnd } from "@/lib/ingest/pipeline";
@@ -175,13 +175,19 @@ describe("briefings are reproducible", () => {
 });
 
 describe("market sector monitor", () => {
-  it("covers all six requested sectors with deterministic synthetic quotes and 30d history", () => {
+  it("covers all six sectors and all global exchanges with deterministic synthetic quotes and 30d history", () => {
     expect([...SECTORS]).toEqual(["defense", "medical", "tech", "education", "finance", "hardware"]);
+    expect([...EXCHANGES]).toEqual(["NASDAQ", "NYSE", "NSE", "BSE", "EURONEXT", "SSE", "SGX"]);
     for (const s of SECTORS) {
       expect(isSector(s)).toBe(true);
-      expect(TICKERS.filter((t) => t.sector === s).length).toBeGreaterThanOrEqual(5);
+      expect(TICKERS.filter((t) => t.sector === s).length).toBeGreaterThanOrEqual(6);
+    }
+    for (const ex of EXCHANGES) {
+      expect(isExchange(ex)).toBe(true);
+      expect(TICKERS.filter((t) => t.exchange === ex).length).toBeGreaterThanOrEqual(6);
     }
     expect(isSector("unknown")).toBe(false);
+    expect(isExchange("MARS")).toBe(false);
     const now = new Date("2026-11-29T12:00:00Z");
     const q1 = generateSyntheticQuote(TICKERS[0], now);
     const q2 = generateSyntheticQuote(TICKERS[0], now);
@@ -189,5 +195,8 @@ describe("market sector monitor", () => {
     expect(q1.history30d).toHaveLength(30);
     expect(q1.price).toBeGreaterThan(0);
     expect(q1.dayHigh).toBeGreaterThanOrEqual(q1.dayLow);
+    const nseQuote = generateSyntheticQuote(TICKERS.find((t) => t.exchange === "NSE")!, now);
+    expect(nseQuote.currency).toBe("INR");
+    expect(nseQuote.currencySymbol).toBe("₹");
   });
 });
