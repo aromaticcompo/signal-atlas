@@ -16,19 +16,26 @@ async function main() {
   try {
     const [row] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM events WHERE dataset = 'demo'`;
     if (row.n === 0) {
-      console.log("Vercel build: empty database detected; seeding initial demo world-activity events...");
-      const s = await runSource(sql, demoAdapter, { lookbackHours: 24 * 36 });
+      console.log("Vercel build: empty database detected; seeding 7 days of demo world-activity events...");
+      const s = await runSource(sql, demoAdapter, { lookbackHours: 24 * 7 });
       const b = await generateDueBriefings(sql, "demo");
       console.log(`Vercel build: seeded ${s.eventsCreated} events (${s.inserted} docs) and ${b} briefings.`);
     } else {
       console.log(`Vercel build: database already has ${row.n} demo events; skipping seed.`);
+      const [br] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM briefings WHERE dataset = 'demo'`;
+      if (br.n === 0) {
+        const b = await generateDueBriefings(sql, "demo");
+        console.log(`Vercel build: generated ${b} initial briefings.`);
+      }
     }
   } finally {
-    await sql.end();
+    await sql.end({ timeout: 5 });
   }
 }
 
-main().catch((err) => {
-  console.error("Vercel DB init warning:", err);
-  // Don't block build if DB is temporarily unreachable; runtime logs will surface DB errors.
-});
+main()
+  .then(() => process.exit(0))
+  .catch((err) => {
+    console.error("Vercel DB init warning:", err);
+    process.exit(0);
+  });
