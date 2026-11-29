@@ -8,14 +8,15 @@ const g = globalThis as unknown as { __signalatlasSql?: Sql };
 /** Shared postgres.js pool (one per process; reused across hot reloads). */
 export function db(): Sql {
   if (!g.__signalatlasSql) {
-    g.__signalatlasSql = postgres(serverConfig().databaseUrl, {
+    const url = serverConfig().databaseUrl;
+    g.__signalatlasSql = postgres(url, {
       max: 5,
       idle_timeout: 30,
       connect_timeout: 10,
       onnotice: () => {},
-      // The embedded local DB (PGlite) shares one session across connections, so
-      // named prepared statements would collide. Real Postgres keeps them on.
-      prepare: process.env.DB_PREPARE !== "false",
+      // Embedded PGlite and PgBouncer/Neon transaction poolers (-pooler)
+      // cannot share named prepared statements across sessions.
+      prepare: process.env.DB_PREPARE !== "false" && !url.includes("-pooler"),
       // timestamptz -> JS Date; bigint counts -> number
       types: { bigint: postgres.BigInt },
     });

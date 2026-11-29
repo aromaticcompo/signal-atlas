@@ -13,8 +13,10 @@ export const GET = handler(async (req: Request) => {
   if (cronSecret && req.headers.get("authorization") !== `Bearer ${cronSecret}`) {
     throw new HttpError(401, "Unauthorized");
   }
+  const sp = new URL(req.url).searchParams;
+  const hours = Math.min(72, Math.max(6, Number(sp.get("hours") ?? 48) || 48));
   const sql = db();
-  const s = await runSource(sql, demoAdapter, { lookbackHours: 48 });
+  const s = await runSource(sql, demoAdapter, { lookbackHours: hours });
   const briefings = await generateDueBriefings(sql, mode());
   return NextResponse.json({
     ok: true,
