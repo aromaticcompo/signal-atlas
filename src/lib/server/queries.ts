@@ -175,16 +175,20 @@ export async function systemStatus(): Promise<SystemStatus> {
       (SELECT max(last_beat_at) FROM worker_heartbeats WHERE mode = ${mode()}) AS last_beat`;
   const health = await sourceHealth();
   const degraded = health.filter((h) => h.enabled && (h.status === "degraded" || h.status === "down" || h.stale)).map((h) => h.name);
-  const staleCutoff = Date.now() - cfg.staleAfterMinutes * 60_000;
+  const serverless = Boolean(process.env.VERCEL);
+  const staleMinutes = serverless ? Math.max(cfg.staleAfterMinutes, 24 * 60) : cfg.staleAfterMinutes;
+  const staleCutoff = Date.now() - staleMinutes * 60_000;
+  const stale = !s.last_ingestion || s.last_ingestion.getTime() < staleCutoff;
+  const beatOnline = !!s.last_beat && Date.now() - s.last_beat.getTime() < 90_000;
   return {
     mode: mode(),
     lastIngestionAt: iso(s.last_ingestion),
     lastEventUpdateAt: iso(s.last_event),
     degradedSources: degraded,
-    stale: !s.last_ingestion || s.last_ingestion.getTime() < staleCutoff,
+    stale,
     aiConfigured: !!cfg.anthropicApiKey,
-    workerOnline: !!s.last_beat && Date.now() - s.last_beat.getTime() < 90_000,
-    workerLastBeatAt: iso(s.last_beat),
+    workerOnline: beatOnline || (serverless && !stale),
+    workerLastBeatAt: iso(s.last_beat ?? (serverless ? s.last_ingestion : null)),
   };
 }
 
@@ -200,7 +204,9 @@ export async function sourceHealth(): Promise<SourceHealth[]> {
     WHERE s.dataset = ${mode()} ORDER BY s.name`;
   return rows.map((r) => {
     const p = r.p as Record<string, never> | null;
-    const allowedGap = Math.max((r.refresh_seconds ?? 900) * 3 * 1000, cfg.staleAfterMinutes * 60_000);
+    const serverless = Boolean(process.env.VERCEL);
+    const staleMins = serverless ? Math.max(cfg.staleAfterMinutes, 24 * 60) : cfg.staleAfterMinutes;
+    const allowedGap = Math.max((r.refresh_seconds ?? 900) * 3 * 1000, staleMins * 60_000);
     return {
       id: r.id, name: r.name, kind: r.kind, dataset: r.dataset, enabled: r.enabled, status: r.status,
       lastAttemptAt: iso(r.last_attempt_at), lastSuccessAt: iso(r.last_success_at), lastError: r.last_error,

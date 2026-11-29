@@ -68,10 +68,15 @@ export async function opsSnapshot() {
         SELECT id, title, validation_errors, updated_at FROM events WHERE dataset = ${mode()} AND publication_state = 'quarantined' ORDER BY updated_at DESC LIMIT 20`
     : [];
   const live = w.filter((x) => x.age_seconds <= WORKER_STALE_SECONDS);
+  const serverless = Boolean(process.env.VERCEL);
+  const [latestRun] = serverless
+    ? await sql<{ finished_at: Date | null }[]>`SELECT max(finished_at) AS finished_at FROM ingestion_runs WHERE dataset = ${mode()} AND status IN ('ok','partial')`
+    : [{ finished_at: null }];
+  const serverlessHealthy = serverless && !!latestRun?.finished_at && Date.now() - latestRun.finished_at.getTime() < 24 * 3_600_000;
   return {
     workers: w,
-    workerOnline: live.length > 0,
-    schedulerOnline: live.some((x) => x.is_scheduler),
+    workerOnline: live.length > 0 || serverlessHealthy,
+    schedulerOnline: live.some((x) => x.is_scheduler) || serverlessHealthy,
     queue: q,
     delays,
     delivery: realtimeStats(),

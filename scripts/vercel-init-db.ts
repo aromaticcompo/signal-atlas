@@ -14,14 +14,16 @@ async function main() {
   await migrate();
   const sql = connect();
   try {
-    const [row] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM events WHERE dataset = 'demo'`;
-    if (row.n === 0) {
-      console.log("Vercel build: empty database detected; seeding 7 days of demo world-activity events...");
-      const s = await runSource(sql, demoAdapter, { lookbackHours: 24 * 7 });
+    const [recent] = await sql<{ n: number }[]>`
+      SELECT count(*)::int AS n FROM events
+      WHERE dataset = 'demo' AND coalesce(last_published_at, first_seen_at) > now() - interval '72 hours'`;
+    if (recent.n === 0) {
+      console.log("Vercel build: no recent (72h) demo events; seeding latest 72 hours...");
+      const s = await runSource(sql, demoAdapter, { lookbackHours: 72 });
       const b = await generateDueBriefings(sql, "demo");
       console.log(`Vercel build: seeded ${s.eventsCreated} events (${s.inserted} docs) and ${b} briefings.`);
     } else {
-      console.log(`Vercel build: database already has ${row.n} demo events; skipping seed.`);
+      console.log(`Vercel build: database already has ${recent.n} recent (72h) demo events; skipping seed.`);
       const [br] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM briefings WHERE dataset = 'demo'`;
       if (br.n === 0) {
         const b = await generateDueBriefings(sql, "demo");
