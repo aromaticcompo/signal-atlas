@@ -1,0 +1,703 @@
+{
+  "run": {
+    "retrieval_started_at_utc": "2026-11-29T07:57:57Z",
+    "retrieval_completed_at_utc": "2026-11-29T08:03:37Z",
+    "window_start_utc": "2026-11-28T07:57:57Z",
+    "window_end_utc": "2026-11-29T07:57:57Z",
+    "coverage_is_partial": true,
+    "limitations": [
+      "Discovery relied on 12 publisher RSS feeds (English only); no local-language sources were searched in this run.",
+      "No structured conflict dataset (e.g. ACLED, UCDP) or humanitarian API was accessible: ReliefWeb RSS returned HTTP 406.",
+      "Times of Israel article pages returned HTTP 403 to automated access; those sources are RSS headline/description only.",
+      "Two Al Jazeera items are video pages; only their short text summaries were available.",
+      "The Al Jazeera live blog was fetched in full, but only the lead entries were extractable; later entries (including any tanker incident implied by the URL slug) were not reviewed and are not reported.",
+      "Exact access times for RSS-only sources were not recorded (feeds were read between 07:58 and 08:01 UTC); accessed_at_utc is null for them.",
+      "No coordinates are provided: no event had a source-supplied coordinate and no geocoding was performed in this run.",
+      "Occurrence times are taken from source text; most are day-precision only, expressed as 00:00Z of that UTC date.",
+      "Coverage skews toward Europe, the Middle East and Ukraine because of the feeds used; Africa, Latin America and South/Southeast Asia are under-covered.",
+      "This is a single on-demand run; no continuous monitoring or persistent identifiers exist."
+    ],
+    "sources_checked": [
+      "UN News RSS (HTTP 200, 2 items in window)",
+      "BBC World RSS (HTTP 200, 13 in window)",
+      "Al Jazeera all-news RSS (HTTP 200, 25 in window)",
+      "France 24 RSS (HTTP 200, 24 in window)",
+      "DW world RSS (HTTP 200, 4 in window)",
+      "NPR World RSS (HTTP 200, 3 in window)",
+      "Kyiv Independent RSS (HTTP 200, 14 in window)",
+      "Times of Israel RSS (HTTP 200, 15 in window)",
+      "The Hindu International RSS (HTTP 200, 25 in window)",
+      "AllAfrica conflict headlines RDF (HTTP 200, 0 in window)",
+      "MercoPress RSS (HTTP 200, 2 in window)",
+      "34 article pages fetched in full from BBC, NPR, The Hindu, France 24, Al Jazeera, Kyiv Independent, UN News and MercoPress"
+    ],
+    "source_failures": [
+      "The Guardian world RSS: HTTP 403",
+      "ReliefWeb updates RSS and OCHA-filtered RSS: HTTP 406",
+      "Sudan Tribune RSS: HTTP 403",
+      "Dawn (Pakistan) RSS: connection failed",
+      "Times of Israel article pages (6 URLs): HTTP 403"
+    ]
+  },
+  "events": [
+    {
+      "id": "run20261129-01",
+      "candidate_deduplication_key": "other|AF|asadabad-kunar|2026-11-28|school-explosion",
+      "update_type": "new",
+      "title": "Explosion at school near Asadabad, Kunar province, kills 10 and injures 110, officials say",
+      "summary": "An explosion at a primary and middle school on the outskirts of Asadabad, capital of Afghanistan's Kunar province, killed 10 people and injured 110, most of them children, according to Taliban government officials. Officials said initial information pointed to negligence at a nearby explosives depot belonging to mining companies. An investigation was announced. Casualty figures come from the interior ministry spokesperson.",
+      "category": "other",
+      "countries": ["AF"],
+      "location": { "name": "Anderseir area, Asadabad, Kunar province", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T08:01:44Z",
+      "latest_publication_at_utc": "2026-11-28T22:08:50Z",
+      "retrieved_at_utc": "2026-11-29T08:01:29Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "An explosion occurred at a school near Asadabad on 28 November.", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "10 killed and 110 injured (interior ministry spokesperson Abdul Mateen Qani; as of 28 Nov).", "assessment": "attributed", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "Cause was negligence at a nearby mining companies' explosives depot (initial official information).", "assessment": "attributed", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "BBC News", "source_type": "original_reporting", "original_title": "Afghanistan explosion kills 10 students and injures more than 100, official says", "url": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o", "published_at_utc": "2026-11-28T10:14:37Z", "accessed_at_utc": "2026-11-29T08:01:28Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "NPR", "source_type": "original_reporting", "original_title": "An explosion at a school in eastern Afghanistan kills 10, wounds 110", "url": "https://www.npr.org/2026/11/28/nx-s1-6056284/explosion-school-eastern-afghanistan", "published_at_utc": "2026-11-28T11:32:37Z", "accessed_at_utc": "2026-11-29T08:01:29Z", "access_level": "full_text", "originating_source": "Associated Press", "language": "en", "is_translation": false },
+        { "source_id": "s3", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "At least 10 killed in explosion at school in eastern Afghanistan; over 100 injured", "url": "https://www.thehindu.com/news/international/explosion-at-school-in-eastern-afghanistan-kunar-death-toll-injuries/article71755715.ece", "published_at_utc": "2026-11-28T08:01:44Z", "accessed_at_utc": "2026-11-29T08:01:29Z", "access_level": "full_text", "originating_source": "Associated Press", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Both origins rely on the same official casualty figures.", "The BBC says students were killed; AP says 'people, most of them children'.", "Exact time of the blast was not stated beyond 'Saturday morning'."],
+      "correction_notes": ["The Hindu copy is near-identical to the AP text (syndication), so it is not counted as an independent origin."]
+    },
+    {
+      "id": "run20261129-02",
+      "candidate_deduplication_key": "armed_conflict|MM|moe-bye|2026-11-28|airstrike-wedding",
+      "update_type": "new",
+      "title": "Military airstrike on wedding venue in Moe Bye area, Myanmar, kills about 21, rescuers say",
+      "summary": "A Myanmar military airstrike hit a wedding venue in Moe Bye village on the Shan–Karenni state border on the afternoon of 28 November. A rescue organisation put the toll at 21 dead, including five children, with at least 35 injured. The BBC links it to a series of military air strikes, including a strike on a school in Magway region two days earlier. Witness video could not be independently verified by AFP.",
+      "category": "armed_conflict",
+      "countries": ["MM"],
+      "location": { "name": "Moe Bye village, southern Shan / Karenni border", "latitude": null, "longitude": null, "precision": "admin1", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T16:34:30Z",
+      "latest_publication_at_utc": "2026-11-28T16:54:11Z",
+      "retrieved_at_utc": "2026-11-29T08:01:30Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "A military airstrike hit a wedding venue at Moe Bye on 28 November.", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "At least 21 dead (incl. 5 children) and at least 35 injured, per rescuers (as of 28 Nov).", "assessment": "attributed", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "BBC News", "source_type": "original_reporting", "original_title": "Dozens killed in Myanmar military strikes on wedding venue and school", "url": "https://www.bbc.co.uk/news/articles/cm752q30q5leo", "published_at_utc": "2026-11-28T16:53:20Z", "accessed_at_utc": "2026-11-29T08:01:30Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "Airstrike on Myanmar wedding venue kills around 20, say witnesses", "url": "https://www.thehindu.com/news/international/airstrike-on-myanmar-wedding-venue-kills-around-20-say-witnesses/article71755393.ece", "published_at_utc": "2026-11-28T16:34:30Z", "accessed_at_utc": "2026-11-29T08:01:30Z", "access_level": "full_text", "originating_source": "AFP", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Both reports cite rescue workers for the toll; no military statement was reviewed.", "The school strike in Magway (reported as 26 November) is outside the window and is not reported as a separate event."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-03",
+      "candidate_deduplication_key": "armed_conflict|PS|gaza-city|2026-11-27|strike-msf-staff",
+      "update_type": "new",
+      "title": "Israeli strike in Gaza City kills two MSF staff; MSF and Israeli military give conflicting accounts",
+      "summary": "An Israeli strike in Gaza City on the night of 27 November killed two men working for Médecins Sans Frontières. MSF said it was a direct hit on a marked clinic whose location Israel knew. The Israeli military said the two were Hamas operatives acting as clinic security guards and that no medical infrastructure was damaged. WHO's chief condemned attacks on health workers; UN Secretary-General Guterres expressed solidarity with MSF.",
+      "category": "armed_conflict",
+      "countries": ["PS"],
+      "location": { "name": "Gaza City", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-27T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T06:52:05Z",
+      "latest_publication_at_utc": "2026-11-29T06:52:31Z",
+      "retrieved_at_utc": "2026-11-29T08:01:30Z",
+      "verification_status": "disputed",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "An Israeli strike killed two people working for MSF in Gaza City.", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "The strike was a direct hit on a clearly marked MSF clinic (MSF).", "assessment": "attributed", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": ["s1"] },
+        { "claim": "The two were Hamas operatives acting as security guards; the strike was not directed at a hospital (IDF).", "assessment": "attributed", "supporting_source_ids": ["s1", "s3"], "contradicting_source_ids": ["s2"] },
+        { "claim": "UN Secretary-General Guterres said he stands in solidarity with MSF.", "assessment": "attributed", "supporting_source_ids": ["s3"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "BBC News", "source_type": "original_reporting", "original_title": "Two staff killed in Israeli strike on Gaza medical clinic, MSF says", "url": "https://www.bbc.co.uk/news/articles/cm5y10yydln3o", "published_at_utc": "2026-11-28T06:52:05Z", "accessed_at_utc": "2026-11-29T08:01:30Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "France 24", "source_type": "original_reporting", "original_title": "Israeli strike on Gaza kills two medics from Doctors Without Borders", "url": "https://www.france24.com/en/middle-east/20261128-israeli-strike-on-gaza-kills-two-medics-from-doctors-without-borders", "published_at_utc": "2026-11-28T13:32:17Z", "accessed_at_utc": "2026-11-29T08:01:31Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false },
+        { "source_id": "s3", "publisher": "The Times of Israel", "source_type": "original_reporting", "original_title": "UN chief pans IDF killing of 2 alleged terrorists who worked for Doctors Without Borders", "url": "https://www.timesofisrael.com/un-chief-pans-idf-killing-of-2-alleged-terrorists-who-worked-for-doctors-without-borders/", "published_at_utc": "2026-11-29T06:52:31Z", "accessed_at_utc": null, "access_level": "snippet", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The roles of the two men are disputed (MSF: staff, described by France 24 as doctors; IDF: Hamas operatives employed as guards).", "The strike occurred before the window opened; it is included because coverage and reactions were published within it.", "France 24 says the strike came despite a ceasefire; the terms of the ceasefire were not reviewed."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-04",
+      "candidate_deduplication_key": "diplomacy|PS|joint-statement|2026-11-28|pa-elections-2027",
+      "update_type": "new",
+      "title": "Eight countries urge Palestinian Authority to hold elections in first quarter of 2027",
+      "summary": "Foreign ministers of Australia, Belgium, Canada, France, Luxembourg, Norway, Poland and the UK issued a joint statement, published by the French foreign ministry on 28 November, urging the Palestinian Authority to hold legislative and presidential elections by the end of March 2027. They expressed regret at President Mahmoud Abbas's postponement of the votes to September and tied continued support to democratic reform, according to France 24.",
+      "category": "diplomacy",
+      "countries": ["PS", "AU", "BE", "CA", "FR", "LU", "NO", "PL", "GB"],
+      "location": { "name": null, "latitude": null, "longitude": null, "precision": "unknown", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T20:00:00Z",
+      "latest_publication_at_utc": "2026-11-29T05:22:46Z",
+      "retrieved_at_utc": "2026-11-29T08:01:31Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "Eight countries issued a joint statement calling for PA elections in Q1 2027.", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2", "s3"], "contradicting_source_ids": [] },
+        { "claim": "Continued support for the PA is conditional on democratic reform (characterisation of the statement).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "France 24", "source_type": "original_reporting", "original_title": "France and seven other countries call for Palestinian elections in early 2027", "url": "https://www.france24.com/en/france/20261128-france-and-seven-other-countries-call-for-palestinian-elections-in-early-2027", "published_at_utc": "2026-11-28T20:04:16Z", "accessed_at_utc": "2026-11-29T08:01:31Z", "access_level": "full_text", "originating_source": "French Ministry for Europe and Foreign Affairs (joint statement)", "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "Eight European countries call on Palestinian Authority to hold elections", "url": "https://www.aljazeera.com/news/2026/11/29/eight-european-countries-call-on-palestinian-authority-to-hold-elections", "published_at_utc": "2026-11-29T04:40:10Z", "accessed_at_utc": "2026-11-29T08:01:31Z", "access_level": "full_text", "originating_source": "AFP and AP, citing the French Ministry for Europe and Foreign Affairs", "language": "en", "is_translation": false },
+        { "source_id": "s3", "publisher": "The Times of Israel", "source_type": "original_reporting", "original_title": "UK, France, 6 other countries call on PA's Abbas to hold postponed elections in early 2027", "url": "https://www.timesofisrael.com/uk-france-6-other-countries-call-on-abbas-to-hold-postponed-pa-elections-in-early-2027/", "published_at_utc": "2026-11-28T20:00:00Z", "accessed_at_utc": null, "access_level": "snippet", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The primary statement on the French ministry website was not accessed.", "Al Jazeera's headline says 'eight European countries', but the list includes Australia and Canada."],
+      "correction_notes": ["Corroboration here confirms that the statement was issued, not anything it asserts."]
+    },
+    {
+      "id": "run20261129-05",
+      "candidate_deduplication_key": "armed_conflict|SA,YE|riyadh|2026-11-28|houthi-missiles-intercepted",
+      "update_type": "new",
+      "title": "Saudi-led coalition says it intercepted missiles including one aimed at Riyadh; Houthis claim attacks on airport and energy sites",
+      "summary": "Saudi air defences intercepted several projectiles on 28 November, including a cruise missile aimed at Riyadh overnight and attacks targeting southern Saudi Arabia, according to the Saudi-led coalition. Yemen's Houthis claimed attacks on Riyadh's King Khalid International Airport and on energy infrastructure. The report places this in renewed Saudi–Houthi hostilities since July. No independent damage assessment was reviewed.",
+      "category": "armed_conflict",
+      "countries": ["SA", "YE"],
+      "location": { "name": "Riyadh and southern Saudi Arabia", "latitude": null, "longitude": null, "precision": "admin1", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T20:55:56Z",
+      "latest_publication_at_utc": "2026-11-28T20:56:07Z",
+      "retrieved_at_utc": "2026-11-29T08:01:32Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Saudi air defences intercepted projectiles including a cruise missile aimed at Riyadh (Saudi-led coalition).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "The Houthis attacked King Khalid International Airport and energy infrastructure (Houthi claim).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "Saudi intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites", "url": "https://www.thehindu.com/news/international/saudi-intercepts-missiles-as-houthis-claim-attacks-on-riyadh-airport-energy-sites/article71755751.ece", "published_at_utc": "2026-11-28T20:55:56Z", "accessed_at_utc": "2026-11-29T08:01:32Z", "access_level": "full_text", "originating_source": "Reuters (wire text)", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Whether any Houthi projectile caused damage is not established.", "Both claims come from belligerent parties."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-06",
+      "candidate_deduplication_key": "armed_conflict|YE|sanaa-bani-al-harith|2026-11-29|coalition-airstrikes",
+      "update_type": "new",
+      "title": "Houthi-affiliated media report Saudi-led coalition air strikes on Bani al-Harith district, Sanaa",
+      "summary": "Houthi-affiliated media reported that Saudi-led coalition air strikes targeted the Bani al-Harith district of Yemen's capital, Sanaa, according to Al Jazeera's live coverage on 29 November. No casualty figures or coalition confirmation were available in the portion of the live blog that could be reviewed.",
+      "category": "armed_conflict",
+      "countries": ["YE"],
+      "location": { "name": "Bani al-Harith district, Sanaa", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": null,
+      "event_time_precision": "unknown",
+      "first_publication_at_utc": "2026-11-29T00:00:47Z",
+      "latest_publication_at_utc": "2026-11-29T08:00:00Z",
+      "retrieved_at_utc": "2026-11-29T08:01:32Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Saudi-led coalition air strikes targeted Bani al-Harith district (Houthi-affiliated media).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "LIVE: Iran says US drone struck boat; fighting rages in Yemen", "url": "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues", "published_at_utc": "2026-11-29T00:00:47Z", "accessed_at_utc": "2026-11-29T08:01:32Z", "access_level": "partial", "originating_source": "Houthi-affiliated media", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Time of the strikes is unknown.", "Only the live blog's lead entries could be read."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-07",
+      "candidate_deduplication_key": "armed_conflict|IR|sirik-coast|2026-11-29|drone-strike-fishing-boat",
+      "update_type": "new",
+      "title": "Iran's army says US drone struck fishing boat with three aboard off Sirik coast",
+      "summary": "Iran's army said a US drone struck a fishing boat carrying three people off the coast of Sirik, in southern Iran, according to Al Jazeera's live coverage published 29 November. The fate of those aboard and any US response were not available in the reviewed portion of the live blog. The claim is attributed to the Iranian military only.",
+      "category": "armed_conflict",
+      "countries": ["IR", "US"],
+      "location": { "name": "Off the coast of Sirik, Hormozgan", "latitude": null, "longitude": null, "precision": "admin1", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": null,
+      "event_time_precision": "unknown",
+      "first_publication_at_utc": "2026-11-29T00:00:47Z",
+      "latest_publication_at_utc": "2026-11-29T08:00:00Z",
+      "retrieved_at_utc": "2026-11-29T08:01:32Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "A US drone struck a fishing boat with three people aboard off Sirik (Iranian army).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "LIVE: Iran says US drone struck boat; fighting rages in Yemen", "url": "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues", "published_at_utc": "2026-11-29T00:00:47Z", "accessed_at_utc": "2026-11-29T08:01:32Z", "access_level": "partial", "originating_source": "Iranian army statement", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["No US statement was reviewed.", "Casualties are unknown.", "'Hormozgan' is inferred from Sirik's known province, not stated in the extract."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-08",
+      "candidate_deduplication_key": "diplomacy|IR,IQ|tehran|2026-11-28|iran-warns-iraq-us-blockade",
+      "update_type": "new",
+      "title": "Iranian adviser warns Iraq not to become US 'instrument' as Baghdad tightens border controls",
+      "summary": "Mohammad Mokhber, an adviser to Iran's Supreme Leader, warned Iraq on 28 November against becoming an 'instrument' of US President Donald Trump as Baghdad tightened border controls in a crackdown on oil smuggling. The remarks coincided with a visit to Tehran by Iraq's national security adviser, Qasim al-Aboudi. The Times of Israel separately reported expanded US sea and land blockade measures and a record-low rial.",
+      "category": "sanctions",
+      "countries": ["IR", "IQ", "US"],
+      "location": { "name": "Tehran", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T19:22:05Z",
+      "latest_publication_at_utc": "2026-11-28T23:57:47Z",
+      "retrieved_at_utc": "2026-11-29T08:01:33Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Mokhber warned Iraq against becoming an 'instrument' of the US president.", "assessment": "attributed", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "The US has expanded sea and land blockade measures and the rial hit a record low.", "assessment": "attributed", "supporting_source_ids": ["s2"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "Iran warns Iraq against becoming Trump's 'instrument' amid border crackdown", "url": "https://www.aljazeera.com/news/2026/11/28/iran-warns-iraq-against-becoming-trumps-instrument-amid-border-crackdown", "published_at_utc": "2026-11-28T23:57:47Z", "accessed_at_utc": "2026-11-29T08:01:33Z", "access_level": "full_text", "originating_source": "Reuters", "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "The Times of Israel", "source_type": "original_reporting", "original_title": "Iran warns Iraq not to be 'tool' of US blockade efforts amid oil smuggling crackdown", "url": "https://www.timesofisrael.com/iran-warns-iraq-not-to-be-tool-of-us-blockade-efforts-amid-oil-smuggling-crackdown/", "published_at_utc": "2026-11-28T19:22:05Z", "accessed_at_utc": null, "access_level": "snippet", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The Times of Israel item was only available as a snippet, so its origin could not be checked; treated as not independent."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-09",
+      "candidate_deduplication_key": "other|YE,SO|gulf-of-aden-balhaf|2026-11-28|hijack-mv-marsa-virgo",
+      "update_type": "new",
+      "title": "Pirates briefly board UAE-owned cargo ship MV Marsa Virgo off Yemen's Balhaf, then leave",
+      "summary": "Assailants boarded a cargo ship about 120 km southwest of the Yemeni port of Balhaf, the UK maritime agency UKMTO said, later reporting that they had left and the ship was continuing its voyage. Security officials in Somalia's Puntland identified the vessel as the UAE-owned MV Marsa Virgo and said the attackers were Somali pirates disguised as fishermen. A Somali official rejected any link to the Houthis.",
+      "category": "other",
+      "countries": ["YE", "SO", "AE"],
+      "location": { "name": "About 120 km southwest of Balhaf, Yemen (at sea)", "latitude": null, "longitude": null, "precision": "region", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": null,
+      "event_time_precision": "unknown",
+      "first_publication_at_utc": "2026-11-28T17:09:37Z",
+      "latest_publication_at_utc": "2026-11-28T18:30:33Z",
+      "retrieved_at_utc": "2026-11-29T08:01:33Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "Assailants boarded a ship ~120 km SW of Balhaf and later vacated it (UKMTO).", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "The vessel is MV Marsa Virgo and the attackers were Somali pirates (Puntland security officials).", "assessment": "attributed", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "The crew was unharmed.", "assessment": "attributed", "supporting_source_ids": ["s2"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "Somali pirates hijack UAE ship from Yemen, say security officials", "url": "https://www.thehindu.com/news/international/somali-pirates-hijack-uae-ship-from-yemen-say-security-officials/article71755549.ece", "published_at_utc": "2026-11-28T17:09:37Z", "accessed_at_utc": "2026-11-29T08:01:33Z", "access_level": "full_text", "originating_source": "AFP, citing UKMTO and Puntland security officials", "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "The Times of Israel", "source_type": "original_reporting", "original_title": "In reported first, Somali pirates hijack UAE ship from Yemen, security officials say", "url": "https://www.timesofisrael.com/in-reported-first-somali-pirates-hijack-uae-ship-from-yemen-security-officials-say/", "published_at_utc": "2026-11-28T18:30:33Z", "accessed_at_utc": null, "access_level": "snippet", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Independent origins counted are UKMTO and Puntland officials, both as reported by AFP; UKMTO's own notice was not accessed.", "Time of boarding is unknown.", "Why the pirates left is unexplained."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-10",
+      "candidate_deduplication_key": "infrastructure_disruption|UA|odesa-oblast|2026-11-28|grain-warehouse-strike",
+      "update_type": "new",
+      "title": "Russian strike damages grain storage facility in Odesa Oblast, governor says",
+      "summary": "Odesa Oblast Governor Oleh Kiper said a Russian attack on 28 November, the Day of Remembrance of Holodomor victims, damaged a grain warehouse roof and destroyed a significant portion of stored grain. He reported no casualties and said repairs were underway. The account comes from the governor's Telegram statement as reported by the Kyiv Independent.",
+      "category": "infrastructure_disruption",
+      "countries": ["UA"],
+      "location": { "name": "Odesa Oblast", "latitude": null, "longitude": null, "precision": "admin1", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T20:30:41Z",
+      "latest_publication_at_utc": "2026-11-28T20:30:41Z",
+      "retrieved_at_utc": "2026-11-29T08:01:33Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "A Russian attack damaged a grain storage facility and destroyed a significant portion of grain; no casualties (Governor Oleh Kiper).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Kyiv Independent", "source_type": "original_reporting", "original_title": "Russia attacks Odesa infrastructure, destroying Ukrainian grain on Holodomor Remembrance Day", "url": "https://kyivindependent.com/russia-attacks-odesa-infrastructure-destroying-ukrainian-grain-on-holodomor-remembrance-day/", "published_at_utc": "2026-11-28T20:30:41Z", "accessed_at_utc": "2026-11-29T08:01:33Z", "access_level": "full_text", "originating_source": "Odesa Oblast Governor Oleh Kiper (Telegram)", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The exact location of the facility within the oblast and the quantity of grain lost were not stated.", "Ukraine has restricted media coverage of infrastructure strike impacts, per Kyiv Independent and France 24 reporting in the same window."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-11",
+      "candidate_deduplication_key": "armed_conflict|UA|odesa-city|2026-11-29|overnight-attack-residential",
+      "update_type": "new",
+      "title": "Overnight Russian attack on Odesa kills elderly woman and damages residential building, city official says",
+      "summary": "A Russian attack on Odesa overnight on 29 November killed an elderly woman and injured others, said Serhiy Lysak, head of the Odesa City Military Administration. Public broadcaster Suspilne reported damage to a multi-storey residential building. Emergency services were working at the scene. The number of injured was not specified.",
+      "category": "armed_conflict",
+      "countries": ["UA"],
+      "location": { "name": "Odesa", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-29T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-29T05:08:50Z",
+      "latest_publication_at_utc": "2026-11-29T05:08:50Z",
+      "retrieved_at_utc": "2026-11-29T08:01:34Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "One elderly woman killed and others injured (Serhiy Lysak, as of 29 Nov).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "A multi-storey residential building was damaged (Suspilne, as cited).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Kyiv Independent", "source_type": "original_reporting", "original_title": "Elderly woman killed, others injured in Russian attack on Odesa", "url": "https://kyivindependent.com/elderly-woman-killed-others-injured-in-russian-attack-on-odesa/", "published_at_utc": "2026-11-29T05:08:50Z", "accessed_at_utc": "2026-11-29T08:01:34Z", "access_level": "full_text", "originating_source": "Odesa City Military Administration head Serhiy Lysak; Suspilne; UNN", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The weapon type was not stated.", "Kept separate from the 28 November grain-facility strike: different time and target."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-12",
+      "candidate_deduplication_key": "armed_conflict|UA|kyiv|2026-11-28|daytime-drone-strikes",
+      "update_type": "new",
+      "title": "Daytime Russian drone strikes on Kyiv kill one and injure five; Kharkiv high-rise hit",
+      "summary": "Russian drones struck Kyiv on 28 November, targeting critical infrastructure, killing one person and injuring five including a child and a teenager, according to Ukraine's National Police. Kyiv Independent journalists heard the first explosion at about 13:45 local time after an air raid alert, with further explosions in the evening. A residential high-rise in Kharkiv was also hit, local authorities said.",
+      "category": "armed_conflict",
+      "countries": ["UA"],
+      "location": { "name": "Kyiv (also Kharkiv)", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T11:45:00Z",
+      "event_time_precision": "hour",
+      "first_publication_at_utc": "2026-11-28T14:21:30Z",
+      "latest_publication_at_utc": "2026-11-28T20:48:31Z",
+      "retrieved_at_utc": "2026-11-29T08:01:34Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "Explosions occurred in Kyiv during daytime air raid alerts on 28 Nov (journalists' direct observation).", "assessment": "corroborated", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "1 killed and 5 injured in Kyiv (National Police, as of 28 Nov).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Kyiv Independent", "source_type": "original_reporting", "original_title": "Russian drones strike Kyiv in daytime, killing 1, injuring 5", "url": "https://kyivindependent.com/russian-drones-target-critical-infrastructure-in-kyiv-residential-building-in-kharkiv/", "published_at_utc": "2026-11-28T14:21:30Z", "accessed_at_utc": "2026-11-29T08:01:34Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Corroboration combines journalists' observation of explosions with police casualty data, all within one outlet.", "11:45Z is the first reported explosion (13:45 Kyiv time), not necessarily when the casualties occurred.", "Kharkiv damage details were not reviewed."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-13",
+      "candidate_deduplication_key": "armed_conflict|UA|zaporizhzhia-city|2026-11-29|overnight-attack-residential",
+      "update_type": "new",
+      "title": "Overnight Russian attack on Zaporizhzhia kills woman and injures two including child, regional authorities say",
+      "summary": "A Russian attack on the city of Zaporizhzhia overnight on 29 November killed a woman and injured two people, including a child rescued from rubble, according to the Zaporizhzhia Oblast Military Administration. Photos it released showed a damaged multi-storey residential building.",
+      "category": "armed_conflict",
+      "countries": ["UA"],
+      "location": { "name": "Zaporizhzhia", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-29T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-29T02:57:29Z",
+      "latest_publication_at_utc": "2026-11-29T02:57:52Z",
+      "retrieved_at_utc": "2026-11-29T08:01:34Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "1 woman killed and 2 injured including a child (Zaporizhzhia Oblast Military Administration, as of 29 Nov).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Kyiv Independent", "source_type": "original_reporting", "original_title": "Russian attack on Zaporizhzhia kills 1, injures 2, including child", "url": "https://kyivindependent.com/russian-attack-on-zaporizhzhia-kills-1-injures-2-including-child/", "published_at_utc": "2026-11-29T02:57:29Z", "accessed_at_utc": "2026-11-29T08:01:34Z", "access_level": "full_text", "originating_source": "Zaporizhzhia Oblast Military Administration (Telegram)", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The weapon type and exact time were not stated."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-14",
+      "candidate_deduplication_key": "armed_conflict|UA|tiahynka-kherson|pre-2026-10-30|last-resident-killed",
+      "update_type": "late_report",
+      "title": "Local authorities say Russian forces killed last resident of Tiahynka, Kherson Oblast; remains found 30 October",
+      "summary": "A Kherson Oblast local official, Yatsenko, told Suspilne that the last remaining resident of Tiahynka was killed by Russian forces. His remains were found on 30 October during a temporary humanitarian ceasefire and later identified forensically. The official said the man had received a handwritten threat attributed to Russian soldiers. The killing occurred before the reporting window; it was first reported in this window.",
+      "category": "armed_conflict",
+      "countries": ["UA"],
+      "location": { "name": "Tiahynka, Kherson Oblast", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": null,
+      "event_time_precision": "unknown",
+      "first_publication_at_utc": "2026-11-29T04:07:36Z",
+      "latest_publication_at_utc": "2026-11-29T04:13:41Z",
+      "retrieved_at_utc": "2026-11-29T08:01:34Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Russian forces killed Tiahynka's last resident (local authorities, via Suspilne).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Kyiv Independent", "source_type": "original_reporting", "original_title": "Russian forces kill last resident of Kherson Oblast village, local authorities say", "url": "https://kyivindependent.com/russian-forces-kill-last-resident-of-kherson-oblast-village-local-authorities-say/", "published_at_utc": "2026-11-29T04:07:36Z", "accessed_at_utc": "2026-11-29T08:01:35Z", "access_level": "full_text", "originating_source": "Local official (Yatsenko) via Suspilne", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Date of death unknown (before 30 October).", "The official's first name and role were not captured in the extract.", "Attribution of the killing has not been independently verified."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-15",
+      "candidate_deduplication_key": "armed_conflict|UA|berdiansk|2026-11-28|strike-rubicon-drone-unit",
+      "update_type": "new",
+      "title": "Ukrainian military says it struck Russian 'Rubicon' drone unit site in occupied Berdiansk, claims over 30 killed",
+      "summary": "Ukraine's Southern Defence Forces said they struck a deployment point of Russia's Rubicon drone unit in Berdiansk, in occupied Zaporizhzhia Oblast, destroying a pilot training base, drone storage and personnel locations and hitting unit leaders. Preliminary Ukrainian figures put Russian losses at over 30 killed and up to 70 injured. Eyewitnesses reported secondary detonations. No Russian confirmation was reviewed.",
+      "category": "armed_conflict",
+      "countries": ["UA", "RU"],
+      "location": { "name": "Berdiansk, Russian-occupied Zaporizhzhia Oblast", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": null,
+      "event_time_precision": "unknown",
+      "first_publication_at_utc": "2026-11-28T18:29:30Z",
+      "latest_publication_at_utc": "2026-11-28T18:29:30Z",
+      "retrieved_at_utc": "2026-11-29T08:01:35Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Ukraine struck a Rubicon deployment point in Berdiansk (Ukrainian Southern Defence Forces).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "Over 30 Russian personnel killed and up to 70 injured (preliminary Ukrainian military figures).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Kyiv Independent", "source_type": "original_reporting", "original_title": "'Over 30 killed' — Ukraine hits Russia's elite 'Rubicon' drone unit base in occupied Zaporizhzhia Oblast", "url": "https://kyivindependent.com/over-30-killed-ukraine-hits-russias-elite-rubicon-drone-unit-base-in-occupied-zaporizhzhia-oblast/", "published_at_utc": "2026-11-28T18:29:30Z", "accessed_at_utc": "2026-11-29T08:01:35Z", "access_level": "full_text", "originating_source": "Ukrainian Southern Defence Forces", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The casualty figures are a belligerent's preliminary claim.", "The date of the strike was not stated."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-16",
+      "candidate_deduplication_key": "armed_conflict|UA|nizhyn-chernihiv|2026-11-27|attack-on-enterprise",
+      "update_type": "late_report",
+      "title": "Russian attack on enterprise in Nizhyn, Chernihiv Oblast, killed seven, emergency service says; at least nine civilians reported killed across Ukraine on 28 November",
+      "summary": "Ukraine's State Emergency Service said seven people were killed and seven wounded in a Russian attack on an enterprise in Nizhyn, Chernihiv Oblast, the day before 28 November, and that rescue work ended on 28 November. An AP report published the same day said at least nine civilians were reported killed in drone attacks across Ukraine on 28 November, while Russia said it had downed a near-record number of Ukrainian drones overnight.",
+      "category": "armed_conflict",
+      "countries": ["UA", "RU"],
+      "location": { "name": "Nizhyn, Chernihiv Oblast", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-27T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T15:59:53Z",
+      "latest_publication_at_utc": "2026-11-28T16:31:39Z",
+      "retrieved_at_utc": "2026-11-29T08:01:35Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "7 killed and 7 wounded in the attack on a Nizhyn enterprise (State Emergency Service, as of 28 Nov).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "At least nine civilians were reported killed across Ukraine on 28 Nov (AP tally).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "Russia downed a near-record number of Ukrainian drones overnight (Russian claim).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "At least nine reported killed across Ukraine, while Russia downs near-record number of drones", "url": "https://www.thehindu.com/news/international/at-least-nine-reported-killed-across-ukraine-while-russia-downs-near-record-number-of-drones/article71755315.ece", "published_at_utc": "2026-11-28T15:59:53Z", "accessed_at_utc": "2026-11-29T08:01:35Z", "access_level": "full_text", "originating_source": "Associated Press", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The nationwide tally of nine may overlap with the Kyiv death in run20261129-12; overlap could not be resolved.", "The Nizhyn attack occurred before the window; included as a late report."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-17",
+      "candidate_deduplication_key": "diplomacy|UA,US,RU|interview|2026-11-29|zelenskyy-rejects-us-deal",
+      "update_type": "new",
+      "title": "Zelenskyy tells Al Jazeera Kyiv would accept ceasefire on current lines but rejects US-mediated deal 'that makes Ukraine pay'",
+      "summary": "In an interview with Al Jazeera, Ukrainian President Volodymyr Zelenskyy said Kyiv was ready for a ceasefire along current front lines to enable peace talks but would not accept a US-mediated agreement that makes Ukraine pay for Russia's war. Only the video page's short summary was available; the deal's terms were not reviewed.",
+      "category": "diplomacy",
+      "countries": ["UA", "US", "RU"],
+      "location": { "name": null, "latitude": null, "longitude": null, "precision": "unknown", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": null,
+      "event_time_precision": "unknown",
+      "first_publication_at_utc": "2026-11-29T03:03:48Z",
+      "latest_publication_at_utc": "2026-11-29T03:03:48Z",
+      "retrieved_at_utc": "2026-11-29T08:01:35Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Zelenskyy said Ukraine is ready for a ceasefire on current front lines but rejects a deal making Ukraine pay for the war.", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "Zelenskyy rejects Trump's deal that 'makes Ukraine pay for war'", "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/zelenskyy-rejects-trumps-deal-that-makes-ukraine-pay-for", "published_at_utc": "2026-11-29T03:03:48Z", "accessed_at_utc": "2026-11-29T08:01:35Z", "access_level": "snippet", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Interview date unknown.", "Video content not reviewed; the 'Trump's deal' framing appears only in the headline."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-18",
+      "candidate_deduplication_key": "protest|AL|tirana|2026-11-28|anti-government-protest-violence",
+      "update_type": "new",
+      "title": "Student-led anti-government protest in Tirana turns violent on Albania's Independence Day",
+      "summary": "Student-led anti-government protests in Tirana escalated into clashes with police on 28 November, Albania's Independence Day. Protesters threw stones and petrol bombs; police used tear gas and water cannon, according to an Al Jazeera video report. The headline says a police officer was set on fire; that detail could not be checked beyond the headline.",
+      "category": "protest",
+      "countries": ["AL"],
+      "location": { "name": "Tirana", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-29T01:47:57Z",
+      "latest_publication_at_utc": "2026-11-29T01:47:57Z",
+      "retrieved_at_utc": "2026-11-29T08:01:35Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Protesters clashed with police in Tirana; stones, petrol bombs, tear gas and water cannon were used.", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "A police officer was set on fire.", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "Police officer set on fire during Albania protests", "url": "https://www.aljazeera.com/video/newsfeed/2026/11/29/police-officer-set-on-fire-during-albania-protests", "published_at_utc": "2026-11-29T01:47:57Z", "accessed_at_utc": "2026-11-29T08:01:35Z", "access_level": "snippet", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["No injury or arrest figures were available.", "The video content was not reviewed."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-19",
+      "candidate_deduplication_key": "protest|BD|gopalganj|2026-11-28|border-guard-deployment-hasina-return",
+      "update_type": "new",
+      "title": "Bangladesh deploys border guards in seven districts amid tension over Sheikh Hasina's planned return, state media says",
+      "summary": "Bangladesh deployed Border Guard personnel across seven districts, including 56 platoons in Gopalganj, the home district of ousted prime minister Sheikh Hasina, according to the state-run BSS news agency as reported by PTI. The move follows weeks of reported clashes, crude bomb blasts and arson linked to tension over Hasina's stated plan to return on 16 December. The government blamed supporters of her banned Awami League.",
+      "category": "protest",
+      "countries": ["BD"],
+      "location": { "name": "Seven districts including Gopalganj", "latitude": null, "longitude": null, "precision": "region", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": null,
+      "event_time_precision": "unknown",
+      "first_publication_at_utc": "2026-11-28T15:50:44Z",
+      "latest_publication_at_utc": "2026-11-28T16:18:51Z",
+      "retrieved_at_utc": "2026-11-29T08:01:35Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Border guards deployed across seven districts, including 56 platoons in Gopalganj (BSS).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "Recent attacks were carried out by Awami League supporters (government accusation).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "Bangladesh deploys border guards across seven districts amid political unrest, says report", "url": "https://www.thehindu.com/news/international/bangladesh-deploys-border-guards-across-seven-districts-amid-political-unrest-says-report/article71755287.ece", "published_at_utc": "2026-11-28T15:50:44Z", "accessed_at_utc": "2026-11-29T08:01:35Z", "access_level": "full_text", "originating_source": "BSS (Bangladesh state news agency)", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["Deployment date unknown.", "This is a security deployment rather than a single protest; the underlying incidents are not individually reported here.", "The PTI attribution is inferred from The Hindu's wire format, not stated in the extract."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-20",
+      "candidate_deduplication_key": "protest|FR|nationwide|2026-11-28|gender-violence-marches",
+      "update_type": "new",
+      "title": "Thousands march across France against violence towards women; Interior Ministry counts 44,500",
+      "summary": "Demonstrations against violence towards women took place across France on 28 November, joined by feminist groups, unions, students and Yellow Vest activists, France 24 reported. The Interior Ministry put nationwide participation at 44,500. France 24 said the marches came amid a seventh consecutive week of cost-of-living protests. Organisers' figures were not reviewed.",
+      "category": "protest",
+      "countries": ["FR"],
+      "location": { "name": "Multiple French cities", "latitude": null, "longitude": null, "precision": "country", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T10:59:52Z",
+      "latest_publication_at_utc": "2026-11-28T17:14:34Z",
+      "retrieved_at_utc": "2026-11-29T08:01:36Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "44,500 people took part nationwide (French Interior Ministry).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "France 24", "source_type": "original_reporting", "original_title": "France holds nationwide protests against violence towards women", "url": "https://www.france24.com/en/france/20261128-france-holds-nationwide-protests-against-violence-towards-women", "published_at_utc": "2026-11-28T10:59:52Z", "accessed_at_utc": "2026-11-29T08:01:36Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["France 24 published several related items; they come from one publisher and are not independent."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-21",
+      "candidate_deduplication_key": "diplomacy|AR,GB,FK|hamburg-itlos|2026-11-28|sea-lion-provisional-measures-rejected",
+      "update_type": "new",
+      "title": "Law of the Sea tribunal rejects Argentina's request to halt Sea Lion oil project off the Falklands",
+      "summary": "The International Tribunal for the Law of the Sea, in Hamburg, rejected Argentina's request for provisional measures to halt the Sea Lion oil project north of the Falkland Islands (Malvinas) on 28 November, voting 18 to 3. It found the claims would require deciding territorial sovereignty, which falls outside UNCLOS, so prima facie jurisdiction was lacking. A separate Argentine arbitration continues. The Falklands Legislative Assembly welcomed the decision.",
+      "category": "diplomacy",
+      "countries": ["AR", "GB", "FK"],
+      "location": { "name": "Hamburg (tribunal seat); project area north of the Falkland Islands", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T12:00:00Z",
+      "latest_publication_at_utc": "2026-11-28T18:01:05Z",
+      "retrieved_at_utc": "2026-11-29T08:01:37Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 3,
+      "claims": [
+        { "claim": "ITLOS rejected Argentina's request for provisional measures, 18–3, citing lack of prima facie jurisdiction over a sovereignty question.", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2", "s3"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "UN News", "source_type": "official", "original_title": "Tribunal rejects Argentina's bid to halt oil drilling off Falkland Islands (Malvinas)", "url": "https://news.un.org/feed/view/en/story/2026/11/1168895", "published_at_utc": "2026-11-28T12:00:00Z", "accessed_at_utc": "2026-11-29T08:01:36Z", "access_level": "full_text", "originating_source": "International Tribunal for the Law of the Sea", "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "BBC News", "source_type": "original_reporting", "original_title": "Argentina's bid to stop Falklands oil drilling rejected", "url": "https://www.bbc.co.uk/news/articles/c84gnq3qq9rno", "published_at_utc": "2026-11-28T12:15:45Z", "accessed_at_utc": "2026-11-29T08:01:37Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false },
+        { "source_id": "s3", "publisher": "MercoPress", "source_type": "original_reporting", "original_title": "Law of the sea tribunal rejects Argentina's bid to halt Sea Lion, citing lack of jurisdiction over sovereignty", "url": "https://en.mercopress.com/2026/11/28/law-of-the-sea-tribunal-rejects-argentina-s-bid-to-halt-sea-lion-citing-lack-of-jurisdiction-over-sovereignty", "published_at_utc": "2026-11-28T13:20:00Z", "accessed_at_utc": "2026-11-29T08:01:37Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The tribunal's order itself was not accessed; all three describe the same public ruling consistently.", "UN News uses a generic 12:00Z feed timestamp; its page metadata says 16:08Z."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-22",
+      "candidate_deduplication_key": "diplomacy|CN,TW|taiwan-affairs-office|2026-11-29|reunification-statement-after-elections",
+      "update_type": "new",
+      "title": "China's Taiwan Affairs Office says 'reunification' trend unchanged after Taiwan local elections",
+      "summary": "China's Taiwan Affairs Office said on 29 November that it had noted Taiwan's local election results and that political changes on the island cannot alter the direction of cross-strait development or stop 'reunification'. Reuters and AP reported that the governing Democratic Progressive Party roughly doubled the number of cities and counties it controls but lost the Taipei mayoral race. Taiwan's government rejects Beijing's territorial claims.",
+      "category": "diplomacy",
+      "countries": ["CN", "TW"],
+      "location": { "name": null, "latitude": null, "longitude": null, "precision": "unknown", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-29T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-29T04:14:06Z",
+      "latest_publication_at_utc": "2026-11-29T04:34:12Z",
+      "retrieved_at_utc": "2026-11-29T08:01:37Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "The Taiwan Affairs Office issued a statement that changes in Taiwan cannot change the cross-strait trend.", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "The DPP doubled the localities it controls but lost Taipei.", "assessment": "attributed", "supporting_source_ids": ["s2"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "China insists on 'reunification' after Taiwan governing party's poll gains", "url": "https://www.aljazeera.com/news/2026/11/29/china-insists-on-reunification-after-taiwan-governing-partys-poll-gains", "published_at_utc": "2026-11-29T04:14:06Z", "accessed_at_utc": "2026-11-29T08:01:38Z", "access_level": "full_text", "originating_source": "AP and Reuters", "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "China says 'reunification' cannot be stopped, after Taiwan election", "url": "https://www.thehindu.com/news/international/china-says-reunification-cannot-be-stopped-after-taiwan-election/article71756917.ece", "published_at_utc": "2026-11-29T04:34:12Z", "accessed_at_utc": "2026-11-29T08:01:38Z", "access_level": "full_text", "originating_source": "Reuters", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The primary statement (in Chinese) was not accessed; quoted wording is as translated by wires.", "Both outlets use Reuters text, so independence rests on Al Jazeera also citing AP."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-23",
+      "candidate_deduplication_key": "humanitarian|GR,LY|crete-gavdos|2026-11-28|migrant-arrivals-two-dead",
+      "update_type": "new",
+      "title": "About 1,000 migrants rescued to Crete and Gavdos in 48 hours; two bodies recovered, Greek coastguard says",
+      "summary": "Greek authorities and Frontex picked up about 1,000 migrants and refugees in boats between early 27 November and the afternoon of 28 November and brought them to Crete and Gavdos, according to coastguard reports cited by wire agencies. The bodies of two people who reached shore were recovered on Gavdos on 28 November; the cause of death was not immediately clear. All boats were believed to have sailed from Libya.",
+      "category": "humanitarian",
+      "countries": ["GR", "LY"],
+      "location": { "name": "Crete and Gavdos, Greece", "latitude": null, "longitude": null, "precision": "admin1", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T21:34:07Z",
+      "latest_publication_at_utc": "2026-11-28T21:34:07Z",
+      "retrieved_at_utc": "2026-11-29T08:01:38Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "About 1,000 people rescued over roughly 48 hours (Greek coastguard reports).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] },
+        { "claim": "Two bodies were recovered on Gavdos (authorities, as of 28 Nov).", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "Two people die as hundreds of migrants reach Greek islands in 48 hours", "url": "https://www.aljazeera.com/news/2026/11/28/two-people-die-as-hundreds-of-migrants-reach-greek-islands-in-48-hours", "published_at_utc": "2026-11-28T21:34:07Z", "accessed_at_utc": "2026-11-29T08:01:38Z", "access_level": "full_text", "originating_source": "AFP, AP and Reuters, citing Greek coastguard", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The arrivals span 27–28 November; the occurrence date given is the day the bodies were found.", "Nationalities unknown."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-24",
+      "candidate_deduplication_key": "humanitarian|PE,EC|piura-tumbes-coast|2026-11-28|el-nino-floods",
+      "update_type": "new",
+      "title": "El Niño-linked floods in northern Peru and coastal Ecuador prompt rescues, evacuations and red alerts",
+      "summary": "Overflowing rivers across northern Peru and coastal Ecuador led to water rescues, evacuations and road closures on 28 November after weeks of heavy rain linked to a strong El Niño, wire agencies reported. Forecasters extended a red alert for Peru's Piura and Tumbes regions through Monday. A record 143 mm of rain fell in Piura in 24 hours. Casualty and displacement figures were not reviewed.",
+      "category": "humanitarian",
+      "countries": ["PE", "EC"],
+      "location": { "name": "Piura and Tumbes (Peru); coastal Ecuador", "latitude": null, "longitude": null, "precision": "region", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-28T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T22:52:21Z",
+      "latest_publication_at_utc": "2026-11-28T22:52:21Z",
+      "retrieved_at_utc": "2026-11-29T08:01:38Z",
+      "verification_status": "single_source",
+      "independent_origin_count": 1,
+      "claims": [
+        { "claim": "Red alert extended for Piura and Tumbes; a record 143 mm of rain fell in Piura in 24 hours.", "assessment": "attributed", "supporting_source_ids": ["s1"], "contradicting_source_ids": [] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "Al Jazeera", "source_type": "original_reporting", "original_title": "El Nino floods hit Peru and Ecuador, forcing rescues and evacuations", "url": "https://www.aljazeera.com/news/2026/11/28/el-nino-floods-hit-peru-and-ecuador-forcing-rescues-and-evacuations", "published_at_utc": "2026-11-28T22:52:21Z", "accessed_at_utc": "2026-11-29T08:01:38Z", "access_level": "full_text", "originating_source": "AFP and AP", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["An ongoing multi-week situation; 28 Nov is the date of the reported flooding.", "Peruvian and Ecuadorian official situation reports were not accessed."],
+      "correction_notes": []
+    },
+    {
+      "id": "run20261129-25",
+      "candidate_deduplication_key": "diplomacy|CR,MX|san-jose-airport|2026-11-26|un-rapporteur-denied-entry",
+      "update_type": "late_report",
+      "title": "Costa Rica denies entry to UN Special Rapporteur Francesca Albanese; she departs for Mexico",
+      "summary": "Costa Rica denied entry on 26 November to Francesca Albanese, the UN Special Rapporteur on the occupied Palestinian territories, who said she spent two nights at San José airport. Costa Rican immigration cited alleged 'links to terrorist acts'; the UN human rights office described the grounds as national security. Albanese denies the allegation. UN rights chief Volker Türk urged reconsideration. She arrived in Mexico City on 28 November.",
+      "category": "diplomacy",
+      "countries": ["CR", "MX"],
+      "location": { "name": "San José international airport, Costa Rica", "latitude": null, "longitude": null, "precision": "city", "coordinate_source_url": null, "geocoding_method": null },
+      "occurred_at_utc": "2026-11-26T00:00:00Z",
+      "event_time_precision": "day",
+      "first_publication_at_utc": "2026-11-28T17:55:05Z",
+      "latest_publication_at_utc": "2026-11-29T03:27:48Z",
+      "retrieved_at_utc": "2026-11-29T08:01:39Z",
+      "verification_status": "corroborated",
+      "independent_origin_count": 2,
+      "claims": [
+        { "claim": "Costa Rica barred Albanese's entry and she left for Mexico on 28 Nov.", "assessment": "corroborated", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": [] },
+        { "claim": "Albanese has 'links to terrorist acts' (Costa Rican immigration authorities / former president Rodrigo Chaves).", "assessment": "disputed", "supporting_source_ids": ["s1", "s2"], "contradicting_source_ids": ["s1", "s2"] }
+      ],
+      "sources": [
+        { "source_id": "s1", "publisher": "BBC News", "source_type": "original_reporting", "original_title": "Costa Rica bars UN Special Rapporteur from entering country for award", "url": "https://www.bbc.co.uk/news/articles/c6wy4wkkd97no", "published_at_utc": "2026-11-28T17:55:05Z", "accessed_at_utc": "2026-11-29T08:01:38Z", "access_level": "full_text", "originating_source": null, "language": "en", "is_translation": false },
+        { "source_id": "s2", "publisher": "The Hindu", "source_type": "original_reporting", "original_title": "UN rapporteur Albanese arrives in Mexico after Costa Rica barred her entry", "url": "https://www.thehindu.com/news/international/un-rapporteur-albanese-arrives-in-mexico-after-costa-rica-barred-her-entry/article71756850.ece", "published_at_utc": "2026-11-29T03:27:48Z", "accessed_at_utc": "2026-11-29T08:01:39Z", "access_level": "full_text", "originating_source": "Reuters", "language": "en", "is_translation": false }
+      ],
+      "uncertainties": ["The stated grounds differ by source: 'links to terrorist acts' (BBC, citing immigration authorities) versus 'national security grounds' (UN human rights office, via Reuters).", "The entry denial predates the window; the departure to Mexico falls within it."],
+      "correction_notes": []
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* SignalAtlas design tokens (dark monitoring UI). */
+@theme inline {
+  --color-bg: #080c12;
+  --color-panel: #111823;
+  --color-panel-2: #172031;
+  --color-line: #253041;
+  --color-line-strong: #34435a;
+  --color-fg: #e8edf4;
+  --color-muted: #9aa9bc;
+  --color-faint: #73839a;
+  --color-accent: #22d3ee;
+  --color-accent-dim: #0e7490;
+  --color-sev-critical: #f05252;
+  --color-sev-high: #f59e42;
+  --color-sev-elevated: #e3c341;
+  --color-sev-low: #6b8fb8;
+  --color-ok: #34d399;
+  --color-warn: #f59e42;
+  --color-bad: #f05252;
+  --color-demo: #c084fc;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
+
+/* Visible focus for keyboard users everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+}
+
+/* Thin, unobtrusive scrollbars inside panels. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* Long feed lists: let the browser skip layout for off-screen rows. */
+.feed-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 112px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

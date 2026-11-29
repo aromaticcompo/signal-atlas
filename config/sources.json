@@ -1,0 +1,50 @@
+{
+  "$comment": "Source registry for publisher feeds (connected mode). Each entry becomes its own source with its own schedule, policy and health. refreshSeconds is the default interval; minRefreshSeconds is the floor (operators cannot go faster). Verify each publisher's reuse terms before enabling; the policy text below is a summary, not legal advice.",
+  "rss": [
+    {
+      "id": "rss-un-news",
+      "name": "UN News (RSS)",
+      "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+      "kind": "official",
+      "sourceType": "official_statement",
+      "enabled": true,
+      "refreshSeconds": 1800,
+      "minRefreshSeconds": 900,
+      "expectedDelay": "Stories appear in the feed at publication; feed updates a few times per day",
+      "allowedUses": "UN News content may be reused with credit; confirm current UN terms of use for your use case",
+      "redistribution": "Headline + link; excerpts withheld from exports",
+      "attribution": "Credit 'UN News' and link to the story",
+      "exportAllowed": false
+    },
+    {
+      "id": "rss-kyiv-independent",
+      "name": "Kyiv Independent (RSS)",
+      "url": "https://kyivindependent.com/news-archive/rss/",
+      "kind": "news_discovery",
+      "sourceType": "news",
+      "enabled": false,
+      "refreshSeconds": 900,
+      "minRefreshSeconds": 600,
+      "expectedDelay": "Minutes after publication",
+      "allowedUses": "Not verified: check the publisher's terms before enabling",
+      "redistribution": "Headline + link only",
+      "attribution": "Name the publisher and link to the article",
+      "exportAllowed": false
+    },
+    {
+      "id": "rss-bbc-world",
+      "name": "BBC World (RSS)",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+      "kind": "news_discovery",
+      "sourceType": "news",
+      "enabled": false,
+      "refreshSeconds": 900,
+      "minRefreshSeconds": 600,
+      "expectedDelay": "Minutes after publication",
+      "allowedUses": "BBC feeds are offered for personal, non-commercial use; check terms before enabling",
+      "redistribution": "Headline + link only",
+      "attribution": "Name the publisher and link to the article",
+      "exportAllowed": false
+    }
+  ]
+}

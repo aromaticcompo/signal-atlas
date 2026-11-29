@@ -1,0 +1,40 @@
+# Container-based local/prod-like stack: PostGIS + web + worker.
+#   docker compose up --build
+#   docker compose run --rm web npm run db:seed      (demo data)
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    environment:
+      POSTGRES_USER: signalatlas
+      POSTGRES_PASSWORD: signalatlas   # change for any shared environment
+      POSTGRES_DB: signalatlas
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U signalatlas"]
+      interval: 5s
+      retries: 20
+
+  web:
+    build: .
+    command: ["sh", "-c", "npm run db:migrate && npm start"]
+    environment: &env
+      APP_MODE: ${APP_MODE:-demo}
+      DATABASE_URL: postgres://signalatlas:signalatlas@db:5432/signalatlas
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET (>=32 chars)}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      RELIEFWEB_APPNAME: ${RELIEFWEB_APPNAME:-}
+      RSS_FEEDS: ${RSS_FEEDS:-}
+      WORKER_TOKEN: ${WORKER_TOKEN:-}
+    ports: ["3000:3000"]
+    depends_on: { db: { condition: service_healthy } }
+
+  worker:
+    build: .
+    command: ["sh", "-c", "npm run db:migrate && npm run worker"]
+    environment: *env
+    depends_on: { db: { condition: service_healthy } }
+    restart: unless-stopped
+
+volumes:
+  pgdata:
