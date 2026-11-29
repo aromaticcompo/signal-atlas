@@ -1,10 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { MarketsPayload } from "@/lib/domain/markets";
+import { mergeMarketTicks, type MarketsPayload, type MarketTicksPayload } from "@/lib/domain/markets";
 import { fetchJson, useLive } from "./live";
 
-/** Compact sector performance strip shown at the top of the main world dashboard. */
+const ALERT_THRESHOLD_PCT = 3;
+
+/** Compact real-time sector performance strip shown at the top of the main world dashboard. */
 export function MarketStrip() {
   const { version } = useLive();
   const [data, setData] = useState<MarketsPayload | null>(null);
@@ -18,16 +20,31 @@ export function MarketStrip() {
     return () => { cancelled = true; };
   }, [version]);
 
+  useEffect(() => {
+    if (collapsed) return;
+    const poll = () => {
+      if (document.visibilityState === "hidden") return;
+      fetchJson<MarketTicksPayload>("/api/markets/ticks")
+        .then((ticks) => setData((prev) => (prev ? mergeMarketTicks(prev, ticks) : prev)))
+        .catch(() => {});
+    };
+    const id = setInterval(poll, 8_000);
+    return () => clearInterval(id);
+  }, [collapsed]);
+
   if (!data) return null;
+
+  const alertCount = data.quotes.filter((q) => Math.abs(q.changePct) >= ALERT_THRESHOLD_PCT).length;
 
   return (
     <div className="shrink-0 border-b border-line bg-panel/95 px-3 py-1.5 text-xs" aria-label="Sector market monitor">
       <div className="flex items-center gap-2">
-        <Link href="/markets" className="shrink-0 font-semibold text-fg hover:text-accent">
+        <Link href="/markets" className="inline-flex shrink-0 items-center gap-1.5 font-semibold text-fg hover:text-accent">
+          <span className="h-1.5 w-1.5 rounded-full bg-ok animate-pulse" aria-hidden />
           Sectors
         </Link>
         <span className={`hidden shrink-0 rounded border px-1 py-px font-mono text-[10px] uppercase sm:inline ${data.mode === "synthetic" ? "border-demo/50 text-demo" : "border-ok/40 text-ok"}`}>
-          {data.mode === "synthetic" ? "Demo" : data.provider}
+          {data.mode === "synthetic" ? "Demo · 8s" : `${data.provider} · 8s`}
         </span>
         {!collapsed && (
           <div className="scroll-thin flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto py-0.5">
@@ -53,6 +70,15 @@ export function MarketStrip() {
                 </Link>
               );
             })}
+            {alertCount > 0 && (
+              <Link
+                href="/markets?alerts=1"
+                className="inline-flex shrink-0 items-center gap-1 rounded border border-warn/50 bg-warn/10 px-2 py-0.5 font-mono text-[11px] font-medium text-warn hover:bg-warn/20"
+                title={`${alertCount} stock(s) moving ±${ALERT_THRESHOLD_PCT}% or more`}
+              >
+                ▲ {alertCount} alert{alertCount === 1 ? "" : "s"}
+              </Link>
+            )}
           </div>
         )}
         <div className="ml-auto flex shrink-0 items-center gap-2">

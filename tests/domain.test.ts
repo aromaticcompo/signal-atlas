@@ -4,7 +4,7 @@ import { assessSeverity, assessVerification, classifyCategory, extractCasualties
 import { aggregateForMap } from "@/lib/domain/clusters";
 import { filtersFromSearch, filtersToSearch } from "@/lib/domain/filters";
 import { findCity, findCountries } from "@/lib/domain/geo";
-import { EXCHANGES, generateSyntheticQuote, isExchange, isSector, SECTORS, TICKERS } from "@/lib/domain/markets";
+import { EXCHANGES, generateSyntheticQuote, googleFinanceSymbol, isExchange, isSector, mergeMarketTicks, SECTORS, TICKERS, type MarketsPayload } from "@/lib/domain/markets";
 import { canonicalizeUrl, contentHash, jaccard, sanitizeText, shingles, tokens } from "@/lib/domain/text";
 import type { EventSummary } from "@/lib/domain/types";
 import { quietHoursEnd } from "@/lib/ingest/pipeline";
@@ -198,5 +198,31 @@ describe("market sector monitor", () => {
     const nseQuote = generateSyntheticQuote(TICKERS.find((t) => t.exchange === "NSE")!, now);
     expect(nseQuote.currency).toBe("INR");
     expect(nseQuote.currencySymbol).toBe("₹");
+    expect(googleFinanceSymbol("HAL.NS", "NSE")).toBe("HAL:NSE");
+    expect(googleFinanceSymbol("MAZDOCK.BO", "BSE")).toBe("MAZDOCK:BOM");
+    expect(googleFinanceSymbol("RHM.DE", "EURONEXT")).toBe("RHM:ETR");
+    expect(googleFinanceSymbol("688981.SS", "SSE")).toBe("688981:SHA");
+    expect(googleFinanceSymbol("D05.SI", "SGX")).toBe("D05:SGX");
+  });
+  it("merges lightweight real-time ticks into an existing markets payload", () => {
+    const now = new Date("2026-11-29T12:00:00Z");
+    const q = generateSyntheticQuote(TICKERS[0], now);
+    const prev: MarketsPayload = {
+      mode: "synthetic", provider: "demo", asOf: now.toISOString(), marketOpen: false, window: "72h",
+      exchanges: [], sectors: [{ sector: q.sector, label: "Defense", shortLabel: "Defense", color: "#fff", description: "", avgChangePct: 0, gainers: 0, losers: 0, tickerCount: 1, topMover: null, sparkline: [100], relatedEventCount: 2, highSeverityEventCount: 1, relatedEvents: [] }],
+      quotes: [q], worldActivity: { totalEvents: 5, highSeverityEvents: 1, activeCountries: 2 },
+    };
+    const merged = mergeMarketTicks(prev, {
+      mode: "live", provider: "Yahoo Finance", asOf: "2026-11-29T12:00:08.000Z", marketOpen: true,
+      exchanges: [],
+      sectors: [{ sector: q.sector, avgChangePct: 3.4, gainers: 1, losers: 0, topMover: { symbol: q.symbol, changePct: 3.4 } }],
+      ticks: [{ symbol: q.symbol, price: 555.5, change: 18.2, changePct: 3.4, dayHigh: 560, dayLow: 535, volumeM: 2.1, quoteSource: "yahoo" }],
+    });
+    expect(merged.mode).toBe("live");
+    expect(merged.quotes[0].price).toBe(555.5);
+    expect(merged.quotes[0].quoteSource).toBe("yahoo");
+    expect(merged.quotes[0].history30d[29].close).toBe(555.5);
+    expect(merged.sectors[0].avgChangePct).toBe(3.4);
+    expect(merged.sectors[0].relatedEventCount).toBe(2);
   });
 });

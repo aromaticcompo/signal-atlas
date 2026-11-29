@@ -269,6 +269,8 @@ export const TICKERS: readonly TickerDef[] = [
   { symbol: "AWX.SI", name: "AEM Holdings", sector: "hardware", exchange: "SGX", basePrice: 1.44, marketCapB: 0.34, volatility: 0.028 },
 ];
 
+export type QuoteSource = "yahoo" | "google" | "finnhub" | "twelvedata" | "synthetic";
+
 export interface StockQuote {
   symbol: string;
   name: string;
@@ -283,7 +285,29 @@ export interface StockQuote {
   dayLow: number;
   volumeM: number;
   marketCapB: number;
+  quoteSource: QuoteSource;
   history30d: { day: string; close: number }[];
+}
+
+export interface MarketTick {
+  symbol: string;
+  price: number;
+  change: number;
+  changePct: number;
+  dayHigh: number;
+  dayLow: number;
+  volumeM: number;
+  quoteSource: QuoteSource;
+}
+
+export interface MarketTicksPayload {
+  mode: "live" | "mixed" | "synthetic";
+  provider: string;
+  asOf: string;
+  marketOpen: boolean;
+  exchanges: ExchangeOverview[];
+  sectors: Pick<SectorOverview, "sector" | "avgChangePct" | "gainers" | "losers" | "topMover">[];
+  ticks: MarketTick[];
 }
 
 export interface SectorEventSummary {
@@ -327,7 +351,7 @@ export interface ExchangeOverview {
 }
 
 export interface MarketsPayload {
-  mode: "live" | "synthetic";
+  mode: "live" | "mixed" | "synthetic";
   provider: string;
   asOf: string;
   marketOpen: boolean;
@@ -395,9 +419,10 @@ export function isUsMarketOpen(now = new Date()): boolean {
 export function generateSyntheticQuote(def: TickerDef, now = new Date()): StockQuote {
   const ex = EXCHANGE_META[def.exchange];
   const dayBucket = Math.floor(now.getTime() / 86_400_000);
-  const minuteBucket = Math.floor(now.getTime() / 300_000); // 5-minute deterministic drift
+  // 8-second tick bucket while exchange is open; steady while closed.
+  const tickBucket = isExchangeOpen(def.exchange, now) ? Math.floor(now.getTime() / 8_000) : dayBucket;
   const histRand = prng(hashSeed(`${def.symbol}:${dayBucket}`));
-  const intradayRand = prng(hashSeed(`${def.symbol}:${minuteBucket}`));
+  const intradayRand = prng(hashSeed(`${def.symbol}:${tickBucket}`));
 
   const history30d: { day: string; close: number }[] = [];
   let px = def.basePrice * (0.94 + histRand() * 0.12);
@@ -434,7 +459,79 @@ export function generateSyntheticQuote(def: TickerDef, now = new Date()): StockQ
     dayLow,
     volumeM,
     marketCapB: def.marketCapB,
+    quoteSource: "synthetic",
     history30d,
+  };
+}
+
+/** Map a Yahoo-style ticker (e.g. HAL.NS, RHM.DE, D05.SI) to a Google Finance symbol (e.g. HAL:NSE). */
+export function googleFinanceSymbol(symbol: string, exchange: Exchange): string {
+  const base = symbol.split(".")[0];
+  switch (exchange) {
+    case "NASDAQ":
+      return `${base}:NASDAQ`;
+    case "NYSE":
+      return `${base}:NYSE`;
+    case "NSE":
+      return `${base}:NSE`;
+    case "BSE":
+      return `${base}:BOM`;
+    case "SSE":
+      return `${base}:SHA`;
+    case "SGX":
+      return `${base}:SGX`;
+    case "EURONEXT": {
+      const suffix = symbol.split(".")[1];
+      if (suffix === "DE") return `${base}:ETR`;
+      if (suffix === "AS") return `${base}:AMS`;
+      return `${base}:EPA`;
+    }
+  }
+}
+
+export function googleFinanceUrl(symbol: string, exchange: Exchange): string {
+  return `https://www.google.com/finance/quote/${encodeURIComponent(googleFinanceSymbol(symbol, exchange))}`;
+}
+
+export function yahooFinanceUrl(symbol: string): string {
+  return `https://finance.yahoo.com/quote/${encodeURIComponent(symbol)}`;
+}
+
+/** Merge a lightweight ticks payload into an existing full MarketsPayload without losing 30d history or world events. */
+export function mergeMarketTicks(prev: MarketsPayload, ticksPayload: MarketTicksPayload): MarketsPayload {
+  const bySymbol = new Map(ticksPayload.ticks.map((t) => [t.symbol, t]));
+  const sectorMap = new Map(ticksPayload.sectors.map((s) => [s.sector, s]));
+  const quotes = prev.quotes.map((q) => {
+    const t = bySymbol.get(q.symbol);
+    if (!t) return q;
+    const history30d = q.history30d.length
+      ? q.history30d.map((pt, idx) => (idx === q.history30d.length - 1 ? { ...pt, close: t.price } : pt))
+      : q.history30d;
+    return {
+      ...q,
+      price: t.price,
+      change: t.change,
+      changePct: t.changePct,
+      dayHigh: t.dayHigh,
+      dayLow: t.dayLow,
+      volumeM: t.volumeM,
+      quoteSource: t.quoteSource,
+      history30d,
+    };
+  });
+  const sectors = prev.sectors.map((s) => {
+    const upd = sectorMap.get(s.sector);
+    return upd ? { ...s, avgChangePct: upd.avgChangePct, gainers: upd.gainers, losers: upd.losers, topMover: upd.topMover } : s;
+  });
+  return {
+    ...prev,
+    mode: ticksPayload.mode,
+    provider: ticksPayload.provider,
+    asOf: ticksPayload.asOf,
+    marketOpen: ticksPayload.marketOpen,
+    exchanges: ticksPayload.exchanges,
+    sectors,
+    quotes,
   };
 }
 
