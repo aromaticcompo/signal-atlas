@@ -1,6 +1,23 @@
 {
   "name": "signalatlas",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Unified world geopolitical activity and real-time global financial sector monitoring dashboard (Defense, Medical, Tech, Education, Finance, Hardware across NASDAQ, NYSE, NSE, BSE, Europe, Shanghai, and Singapore).",
+  "homepage": "https://signal-atlas-yhex.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aromaticcompo/signal-atlas.git"
+  },
+  "keywords": [
+    "nextjs",
+    "typescript",
+    "geopolitics",
+    "stock-market",
+    "dashboard",
+    "webgl",
+    "postgresql",
+    "postgis",
+    "vercel"
+  ],
   "private": true,
   "type": "module",
   "scripts": {
