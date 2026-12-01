@@ -68,6 +68,13 @@ export function Dashboard() {
     setFilters({ country: filters.country.includes(iso2) ? filters.country.filter((c) => c !== iso2) : [...filters.country, iso2] });
   }, [filters.country, setFilters]);
 
+  const onBookmarkOptimistic = useCallback((eventId: string, bookmarked: boolean) => {
+    if (!bookmarked && filters.bookmarked) {
+      setMapEvents((prev) => prev.filter((ev) => ev.id !== eventId));
+    } else {
+      setMapEvents((prev) => prev.map((ev) => (ev.id === eventId ? { ...ev, bookmarked } : ev)));
+    }
+  }, [filters.bookmarked]);
   const onBookmarkChange = useCallback(() => setBookmarkVersion((v) => v + 1), []);
   const closeFilters = useCallback(() => {
     setFiltersOpen(false);
@@ -150,7 +157,7 @@ export function Dashboard() {
         </div>
         {desktop === false && (
           <div className={`min-h-0 flex-1 bg-panel ${tab === "feed" ? "block" : "hidden"}`}>
-            <Feed filters={filters} setFilters={setFilters} selectedId={selectedId} onSelect={(id) => select(id)} bookmarkVersion={bookmarkVersion} onBookmarkChange={onBookmarkChange} />
+            <Feed filters={filters} setFilters={setFilters} selectedId={selectedId} onSelect={(id) => select(id)} bookmarkVersion={bookmarkVersion} onBookmarkOptimistic={onBookmarkOptimistic} onBookmarkChange={onBookmarkChange} />
           </div>
         )}
       </div>
@@ -158,7 +165,7 @@ export function Dashboard() {
       {/* Right: feed (desktop) */}
       {desktop && (
         <aside aria-label="Event feed" className="w-[380px] shrink-0 border-l border-line bg-panel">
-          <Feed filters={filters} setFilters={setFilters} selectedId={selectedId} onSelect={(id) => select(id)} bookmarkVersion={bookmarkVersion} onBookmarkChange={onBookmarkChange} />
+          <Feed filters={filters} setFilters={setFilters} selectedId={selectedId} onSelect={(id) => select(id)} bookmarkVersion={bookmarkVersion} onBookmarkOptimistic={onBookmarkOptimistic} onBookmarkChange={onBookmarkChange} />
         </aside>
       )}
 

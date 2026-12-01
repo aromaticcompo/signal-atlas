@@ -53,12 +53,13 @@ export function FeedRow({ e, selected, onSelect, onBookmark }: { e: EventSummary
   );
 }
 
-export function Feed({ filters, setFilters, selectedId, onSelect, bookmarkVersion = 0, onBookmarkChange }: {
+export function Feed({ filters, setFilters, selectedId, onSelect, bookmarkVersion = 0, onBookmarkOptimistic, onBookmarkChange }: {
   filters: EventFilters;
   setFilters: (p: Partial<EventFilters>) => void;
   selectedId: string | null;
   onSelect(id: string): void;
   bookmarkVersion?: number;
+  onBookmarkOptimistic?: (eventId: string, bookmarked: boolean) => void;
   onBookmarkChange?: () => void;
 }) {
   const { version } = useLive();
@@ -141,12 +142,14 @@ export function Feed({ filters, setFilters, selectedId, onSelect, bookmarkVersio
     } else {
       setItems((xs) => xs.map((x) => (x.id === e.id ? { ...x, bookmarked: !x.bookmarked } : x)));
     }
+    onBookmarkOptimistic?.(e.id, !removing);
     try {
       await fetchJson(`/api/events/${e.id}/bookmark`, { method: removing ? "DELETE" : "POST" });
       onBookmarkChange?.();
     } catch {
       setItems(prevItems);
       setTotal(prevTotal);
+      onBookmarkChange?.();
     }
   };
 
