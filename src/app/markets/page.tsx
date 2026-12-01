@@ -491,7 +491,26 @@ function MarketsInner() {
 
                 {filteredQuotes.length === 0 ? (
                   <EmptyState title="No matching stocks">
-                    <p>{alertsOnly ? `No stocks are currently moving ≥ ±${alertThreshold}%.` : pinnedOnly ? "Star stocks to add them to your pinned watchlist." : "Try clearing your search or selecting another sector or exchange."}</p>
+                    <p>
+                      {pinnedOnly && alertsOnly
+                        ? pinned.length === 0
+                          ? `You have no pinned stocks yet (${alertQuotes.length} global alert${alertQuotes.length === 1 ? "" : "s"} moving ≥ ±${alertThreshold}% across all markets).`
+                          : `None of your ${pinned.length} pinned stock${pinned.length === 1 ? "" : "s"} are moving ≥ ±${alertThreshold}% (${alertQuotes.length} global alert${alertQuotes.length === 1 ? "" : "s"} active across all markets).`
+                        : pinnedOnly
+                          ? pinned.length === 0
+                            ? "You have no pinned stocks yet. Star stocks to add them to your pinned watchlist."
+                            : "None of your pinned stocks match the current sector, exchange, or search filter."
+                          : alertsOnly
+                            ? alertQuotes.length > 0
+                              ? `No stocks in this filter are moving ≥ ±${alertThreshold}% (${alertQuotes.length} global alert${alertQuotes.length === 1 ? "" : "s"} active across other sectors/exchanges).`
+                              : `No stocks are currently moving ≥ ±${alertThreshold}%.`
+                            : "Try clearing your search or selecting another sector or exchange."}
+                    </p>
+                    {pinnedOnly && (
+                      <button className={`${btn} mt-2`} onClick={() => setPinnedOnly(false)}>
+                        {alertsOnly ? `Show all ${alertQuotes.length} alert${alertQuotes.length === 1 ? "" : "s"}` : "Show all stocks"}
+                      </button>
+                    )}
                   </EmptyState>
                 ) : (
                   <div className="scroll-thin overflow-x-auto">

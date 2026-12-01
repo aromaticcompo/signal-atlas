@@ -46,12 +46,14 @@ const csvCell = (v: unknown) => {
 };
 
 export function toCsv(f: EventFilters, data: Awaited<ReturnType<typeof exportRows>>) {
-  const lines = header(f, data.rows.length, data.withheldSources).map((l) => `# ${l}`);
-  lines.push(["event_id", "title", "category", "countries", "location", "location_precision", "latitude", "longitude", "event_time_utc", "last_report_utc", "severity", "verification", "independent_origins", "source_urls"].join(","));
+  const datasetLabel = mode() === "demo" ? "demo (synthetic)" : "connected";
+  const lines: string[] = [
+    ["event_id", "title", "category", "countries", "location", "location_precision", "latitude", "longitude", "event_time_utc", "last_report_utc", "severity", "verification", "independent_origins", "source_urls", "dataset", "filter_window"].join(","),
+  ];
   for (const r of data.rows) {
     lines.push([r.id, r.title, CATEGORY_LABEL[r.category], r.country_codes.join(" "), r.location_name, r.geographic_precision, r.latitude, r.longitude,
       r.event_time_start?.toISOString(), r.last_published_at?.toISOString(), r.severity_level ? SEVERITY_LABEL[r.severity_level] : "not assessed",
-      VERIFICATION_LABEL[r.verification_status], r.independent_origin_count, r.sources.map((s) => s.url).join(" ")].map(csvCell).join(","));
+      VERIFICATION_LABEL[r.verification_status], r.independent_origin_count, r.sources.map((s) => s.url).join(" "), datasetLabel, f.window].map(csvCell).join(","));
   }
   return lines.join("\n");
 }

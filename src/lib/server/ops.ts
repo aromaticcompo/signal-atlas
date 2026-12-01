@@ -75,6 +75,8 @@ export async function opsSnapshot() {
   const serverlessHealthy = serverless && !!latestRun?.finished_at && Date.now() - latestRun.finished_at.getTime() < 24 * 3_600_000;
   return {
     workers: w,
+    executionMode: (serverless && live.length === 0 ? "serverless_cron" : "worker") as "worker" | "serverless_cron",
+    lastCronRunAt: latestRun?.finished_at ? latestRun.finished_at.toISOString() : null,
     workerOnline: live.length > 0 || serverlessHealthy,
     schedulerOnline: live.some((x) => x.is_scheduler) || serverlessHealthy,
     queue: q,

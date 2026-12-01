@@ -5,6 +5,8 @@ import { Panel, Time, relativeTime } from "./ui";
 
 export interface Ops {
   workers: { worker_id: string; host: string; pid: number; started_at: string; last_beat_at: string; is_scheduler: boolean; current_job: string | null; age_seconds: number }[];
+  executionMode?: "worker" | "serverless_cron";
+  lastCronRunAt?: string | null;
   workerOnline: boolean;
   schedulerOnline: boolean;
   queue: { kind: string; state: string; n: number; oldest_seconds: number | null }[];
@@ -28,9 +30,33 @@ export function OpsPanels({ ops }: { ops: Ops }) {
   const clientDelay = lastDelivery?.storedAt ? (Date.parse(lastDelivery.receivedAt) - Date.parse(lastDelivery.storedAt)) / 1000 : null;
   return (
     <div className="grid gap-4 lg:grid-cols-2">
-      <Panel title="Workers & scheduler" actions={<span className={`text-xs ${ops.workerOnline ? "text-ok" : "text-bad"}`}>{ops.workerOnline ? "● online" : "✕ offline"}</span>}>
+      <Panel
+        title="Workers & scheduler"
+        actions={
+          <span className={`text-xs ${ops.workerOnline ? "text-ok" : "text-bad"}`}>
+            {ops.executionMode === "serverless_cron"
+              ? ops.workerOnline
+                ? "● serverless cron"
+                : "✕ cron stale"
+              : ops.workerOnline
+                ? "● online"
+                : "✕ offline"}
+          </span>
+        }
+      >
         {ops.workers.length === 0 ? (
-          <p className="text-sm text-muted">No worker has reported a heartbeat. Collection only happens while a worker process runs: start one with <code className="font-mono text-fg">npm run worker</code> on a long-running host (see docs/operations.md).</p>
+          ops.executionMode === "serverless_cron" ? (
+            <div className="space-y-1 text-xs text-muted">
+              <p>
+                Running in <span className="font-mono text-fg">Vercel serverless cron</span> mode (scheduled daily at <span className="font-mono text-fg">00:00 UTC</span> via <code className="font-mono text-fg">/api/cron/ingest</code>). No persistent background worker heartbeat is used.
+              </p>
+              <p className="text-faint">
+                Last completed ingestion run: {ops.lastCronRunAt ? <><Time iso={ops.lastCronRunAt} /> ({relativeTime(ops.lastCronRunAt)})</> : "none recorded yet"}.
+              </p>
+            </div>
+          ) : (
+            <p className="text-sm text-muted">No worker has reported a heartbeat. Collection only happens while a worker process runs: start one with <code className="font-mono text-fg">npm run worker</code> on a long-running host (see docs/operations.md).</p>
+          )
         ) : (
           <ul className="space-y-1.5 text-xs">
             {ops.workers.map((w) => (
@@ -98,10 +124,10 @@ export function OpsPanels({ ops }: { ops: Ops }) {
           <tbody className="font-mono">
             {ops.schedule.map((s) => (
               <tr key={s.source_id} className={`border-t border-line/60 ${s.enabled ? "" : "text-faint"}`}>
-                <td className="py-1">{s.source_id}</td><td>{s.enabled ? s.mode : "disabled"}</td>
-                <td className="text-fg">{dur(s.effective_interval_seconds)}</td><td>{dur(s.refresh_seconds)}</td><td>{dur(s.min_refresh_seconds)}</td>
+                <td className="py-1">{s.source_id}</td><td>{s.enabled ? (ops.executionMode === "serverless_cron" ? "cron" : s.mode) : "disabled"}</td>
+                <td className="text-fg">{s.effective_interval_seconds ? dur(s.effective_interval_seconds) : ops.executionMode === "serverless_cron" && s.enabled ? "24 h (cron)" : "unknown"}</td><td>{dur(s.refresh_seconds)}</td><td>{dur(s.min_refresh_seconds)}</td>
                 <td>{s.provider_min_interval_seconds ? dur(s.provider_min_interval_seconds) : "—"}</td><td>{s.override_seconds ? dur(s.override_seconds) : "—"}</td>
-                <td>{s.enabled && s.next_run_at ? <Time iso={s.next_run_at} /> : "—"}</td>
+                <td>{s.enabled ? (s.next_run_at ? <Time iso={s.next_run_at} /> : ops.executionMode === "serverless_cron" ? "00:00 UTC daily" : "—") : "—"}</td>
               </tr>
             ))}
           </tbody>

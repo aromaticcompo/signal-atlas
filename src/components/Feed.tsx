@@ -53,11 +53,13 @@ export function FeedRow({ e, selected, onSelect, onBookmark }: { e: EventSummary
   );
 }
 
-export function Feed({ filters, setFilters, selectedId, onSelect }: {
+export function Feed({ filters, setFilters, selectedId, onSelect, bookmarkVersion = 0, onBookmarkChange }: {
   filters: EventFilters;
   setFilters: (p: Partial<EventFilters>) => void;
   selectedId: string | null;
   onSelect(id: string): void;
+  bookmarkVersion?: number;
+  onBookmarkChange?: () => void;
 }) {
   const { version } = useLive();
   const [items, setItems] = useState<EventSummary[]>([]);
@@ -89,7 +91,7 @@ export function Feed({ filters, setFilters, selectedId, onSelect }: {
     setLoading(true);
     setError(null);
     try {
-      const page = await fetchJson<FeedPage>(`/api/events?${qs}`);
+      const page = await fetchJson<FeedPage>(`/api/events?${qs}`, { cache: "no-store" });
       setItems(page.items);
       setCursor(page.nextCursor);
       setTotal(page.total);
@@ -101,7 +103,7 @@ export function Feed({ filters, setFilters, selectedId, onSelect }: {
       setLoading(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [qs]);
+  }, [qs, bookmarkVersion]);
 
   useEffect(() => { load(); }, [load]);
   // New data never reorders the list under the reader; offer a refresh instead.
@@ -130,11 +132,21 @@ export function Feed({ filters, setFilters, selectedId, onSelect }: {
   }, [more]);
 
   const toggleBookmark = async (e: EventSummary) => {
-    setItems((xs) => xs.map((x) => (x.id === e.id ? { ...x, bookmarked: !x.bookmarked } : x)));
+    const removing = e.bookmarked;
+    const prevItems = items;
+    const prevTotal = total;
+    if (removing && filters.bookmarked) {
+      setItems((xs) => xs.filter((x) => x.id !== e.id));
+      setTotal((t) => Math.max(0, t - 1));
+    } else {
+      setItems((xs) => xs.map((x) => (x.id === e.id ? { ...x, bookmarked: !x.bookmarked } : x)));
+    }
     try {
-      await fetchJson(`/api/events/${e.id}/bookmark`, { method: e.bookmarked ? "DELETE" : "POST" });
+      await fetchJson(`/api/events/${e.id}/bookmark`, { method: removing ? "DELETE" : "POST" });
+      onBookmarkChange?.();
     } catch {
-      setItems((xs) => xs.map((x) => (x.id === e.id ? { ...x, bookmarked: e.bookmarked } : x)));
+      setItems(prevItems);
+      setTotal(prevTotal);
     }
   };
 

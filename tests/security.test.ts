@@ -49,6 +49,13 @@ describe("analyst retrieval planning", () => {
     const p = planRetrievalForTest("What changed in Sudan over the last 24 hours?");
     expect(p.filters.window).toBe("24h");
     expect(p.filters.country).toEqual(["SD"]);
+    const p72 = planRetrievalForTest("What changed in Sudan over the last 72 hours?");
+    expect(p72.filters.window).toBe("72h");
+    expect(p72.filters.country).toEqual(["SD"]);
+    expect(p72.compare).toBe(true);
+    const pCompareDefault = planRetrievalForTest("What changed in Sudan?");
+    expect(pCompareDefault.filters.window).toBe("7d");
+    expect(pCompareDefault.compare).toBe(true);
     const d = planRetrievalForTest("Which recent reports describe diplomatic developments?");
     expect(d.filters.category).toContain("diplomacy");
     expect(planRetrievalForTest("Compare current reporting with the previous seven days").compare).toBe(true);

@@ -10,9 +10,10 @@ export const GET = handler(async (req: Request) => {
   const sp = new URL(req.url).searchParams;
   const filters = filterSchema.parse(Object.fromEntries(sp.entries()));
   const userId = await currentUserId();
+  const headers = { "Cache-Control": "no-store" };
   if (sp.get("view") === "map") {
-    return NextResponse.json({ items: await mapEvents(filters, userId), asOf: new Date().toISOString() });
+    return NextResponse.json({ items: await mapEvents(filters, userId), asOf: new Date().toISOString() }, { headers });
   }
   const limit = Math.min(100, Math.max(1, Number(sp.get("limit") ?? 30) || 30));
-  return NextResponse.json(await listEvents(filters, userId, sp.get("cursor"), limit));
+  return NextResponse.json(await listEvents(filters, userId, sp.get("cursor"), limit), { headers });
 });

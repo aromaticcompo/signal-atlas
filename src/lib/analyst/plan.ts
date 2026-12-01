@@ -7,10 +7,26 @@ import type { Category } from "@/lib/domain/types";
 export function planRetrieval(question: string, base: Partial<EventFilters> = {}) {
   const q = question.toLowerCase();
   const f: EventFilters = { ...DEFAULT_FILTERS, ...base, q: undefined, bookmarked: false };
-  if (/\b(24 ?h|24 hours|last day|today|past day)\b/.test(q)) f.window = "24h";
-  else if (/\b(6 ?h|six hours)\b/.test(q)) f.window = "6h";
-  else if (/\b(7 days|seven days|week)\b/.test(q)) f.window = "7d";
-  else if (/\b(month|30 days)\b/.test(q)) f.window = "30d";
+  let explicitWindow = false;
+  if (/\b(6 ?h|6 hours|six hours)\b/.test(q)) {
+    f.window = "6h";
+    explicitWindow = true;
+  } else if (/\b(24 ?h|24 hours|last day|today|past day|1 day)\b/.test(q)) {
+    f.window = "24h";
+    explicitWindow = true;
+  } else if (/\b(72 ?h|72 hours|3 days|three days)\b/.test(q)) {
+    f.window = "72h";
+    explicitWindow = true;
+  } else if (/\b(14 ?d|14 days|fourteen days|two weeks|2 weeks)\b/.test(q)) {
+    f.window = "14d";
+    explicitWindow = true;
+  } else if (/\b(7 ?d|7 days|seven days|week)\b/.test(q)) {
+    f.window = "7d";
+    explicitWindow = true;
+  } else if (/\b(month|30 ?d|30 days)\b/.test(q)) {
+    f.window = "30d";
+    explicitWindow = true;
+  }
   const countries = findCountries(question);
   if (countries.length) f.country = countries;
   const region = REGIONS.find((r) => q.includes(r.toLowerCase()) || q.includes(r.split(" ")[0].toLowerCase() + " region"));
@@ -25,7 +41,7 @@ export function planRetrieval(question: string, base: Partial<EventFilters> = {}
   if (/infrastructure|outage|blackout|internet/.test(q)) cats.push("infrastructure");
   if (cats.length) f.category = cats;
   const compare = /\b(compare|comparison|previous|versus|vs\.?|change[sd]?|changed)\b/.test(q);
-  if (compare && f.window === DEFAULT_FILTERS.window) f.window = "7d";
+  if (compare && !explicitWindow && f.window === DEFAULT_FILTERS.window) f.window = "7d";
   return { filters: f, compare };
 }
 

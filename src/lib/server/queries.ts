@@ -85,19 +85,21 @@ export async function listEvents(f: EventFilters, userId: string | null, cursor:
   const sql = db();
   const sk = sortExpr(f);
   const after = cursor ? decodeCursor(cursor) : null;
-  const rows = await sql<EventRow[]>`
-    SELECT ${selectCols(userId)}, ${sk} AS sort_key
+  const rows = await sql<(EventRow & { total_count: number })[]>`
+    SELECT ${selectCols(userId)}, ${sk} AS sort_key, count(*) OVER()::int AS total_count
     FROM events e LEFT JOIN event_locations l ON l.event_id = e.id AND l.is_primary
     WHERE ${eventWhere(f, userId)} ${after ? sql`AND (${sk}, e.id) < (${after[0]}, ${after[1]})` : sql``}
     ORDER BY ${sk} DESC, e.id DESC
     LIMIT ${limit + 1}`;
-  const [{ n }] = await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM events e WHERE ${eventWhere(f, userId)}`;
   const page = rows.slice(0, limit);
   const last = page[page.length - 1];
+  const total = after
+    ? (await sql<{ n: number }[]>`SELECT count(*)::int AS n FROM events e WHERE ${eventWhere(f, userId)}`)[0].n
+    : (rows[0]?.total_count ?? 0);
   return {
     items: page.map(toSummary),
     nextCursor: rows.length > limit && last ? encodeCursor(last.sort_key!, last.id) : null,
-    total: n,
+    total,
     asOf: new Date().toISOString(),
   };
 }

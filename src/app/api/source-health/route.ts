@@ -7,7 +7,9 @@ import { mode, sourceHealth } from "@/lib/server/queries";
 export const GET = handler(async (req: Request) => {
   rateLimit(req, "source-health", 60);
   const sql = db();
-  const runs = await sql`SELECT source_id, started_at, finished_at, status, fetched, inserted, duplicates, events_created, events_updated, failed, max_lag_seconds,
+  const runs = await sql`SELECT source_id, started_at, finished_at,
+      CASE WHEN status = 'running' AND finished_at IS NULL AND started_at < now() - interval '15 minutes' THEN 'interrupted' ELSE status END AS status,
+      fetched, inserted, duplicates, events_created, events_updated, failed, max_lag_seconds,
       p50_ingest_delay_seconds, p95_ingest_delay_seconds, error
     FROM ingestion_runs WHERE dataset = ${mode()} ORDER BY started_at DESC LIMIT 25`;
   const [metrics] = await sql`SELECT
